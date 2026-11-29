@@ -1,4 +1,4 @@
-[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md)
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt-BR.md)
 
 # @@@
 
@@ -6,7 +6,7 @@
 
 **Uppercut Studio** की एक छोटी, बहुभाषी स्किल, जो बीच में रुके काम पर लौटने में मदद करती है। `@@@` लिखें, उपलब्ध संदर्भ समझें और अगला उपयोगी कदम उठाएँ।
 
-[नया संस्करण डाउनलोड करें](https://github.com/Uppercut-Studio/aaa/releases/latest) · [इंस्टॉलेशन के चित्र (अंग्रेज़ी)](docs/INSTALL.md) · [बदलाव (अंग्रेज़ी)](CHANGELOG.md) · [Português](README.pt-BR.md)
+[नया संस्करण डाउनलोड करें](https://github.com/Uppercut-Studio/aaa/releases/latest) · [इंस्टॉलेशन के चित्र (अंग्रेज़ी)](docs/INSTALL.md) · [बदलाव (अंग्रेज़ी)](CHANGELOG.md)
 
 ## तीन कदमों में शुरू करें
 

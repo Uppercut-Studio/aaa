@@ -1,4 +1,4 @@
-[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md)
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt-BR.md)
 
 <div dir="rtl">
 
@@ -8,7 +8,7 @@
 
 مهارة صغيرة متعددة اللغات من **Uppercut Studio** تساعدك على العودة إلى مهمة انقطعت. اكتب `@@@` لاستعادة السياق المتاح واتخاذ خطوة تالية مفيدة.
 
-[تنزيل أحدث إصدار](https://github.com/Uppercut-Studio/aaa/releases/latest) · [صور التثبيت (بالإنجليزية)](docs/INSTALL.md) · [التغييرات (بالإنجليزية)](CHANGELOG.md) · [Português](README.pt-BR.md)
+[تنزيل أحدث إصدار](https://github.com/Uppercut-Studio/aaa/releases/latest) · [صور التثبيت (بالإنجليزية)](docs/INSTALL.md) · [التغييرات (بالإنجليزية)](CHANGELOG.md)
 
 ## ابدأ بثلاث خطوات
 

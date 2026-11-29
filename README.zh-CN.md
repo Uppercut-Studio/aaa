@@ -1,4 +1,4 @@
-[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md)
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt-BR.md)
 
 # @@@
 
@@ -6,7 +6,7 @@
 
 **Uppercut Studio** 开发的一款多语言技能，帮助你回到被打断的任务。输入 `@@@`，找回当前上下文，完成一个有用的下一步。
 
-[下载最新版本](https://github.com/Uppercut-Studio/aaa/releases/latest) · [安装截图（英文）](docs/INSTALL.md) · [版本更新（英文）](CHANGELOG.md) · [Português](README.pt-BR.md)
+[下载最新版本](https://github.com/Uppercut-Studio/aaa/releases/latest) · [安装截图（英文）](docs/INSTALL.md) · [版本更新（英文）](CHANGELOG.md)
 
 ## 三步开始
 

@@ -1,4 +1,4 @@
-[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md)
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt-BR.md)
 
 # @@@
 
@@ -6,7 +6,7 @@
 
 A small, multilingual skill by **Uppercut Studio** for returning to an interrupted task. Type `@@@` to recover the context and take one useful next step.
 
-[Download the latest version](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Installation screenshots](docs/INSTALL.md) · [What's new](CHANGELOG.md) · [Português](README.pt-BR.md)
+[Download the latest version](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Installation screenshots](docs/INSTALL.md) · [What's new](CHANGELOG.md)
 
 ## Start in three steps
 

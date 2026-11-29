@@ -3,7 +3,7 @@
 Public name: **@@@**. Repository and technical ID: `aaa`. Version 2.0.0 renamed the former package; preserve its history and document migrations.
 
 1. Edit the canonical `plugin/skills/aaa/SKILL.md`.
-2. Update all five primary README translations and any affected Portuguese text together.
+2. Update all six README editions together: English, Chinese, Hindi, Spanish, Arabic and Brazilian Portuguese.
 3. Bump `plugin/plugin.json` and add that version to CHANGELOG.md.
 4. Run `python scripts/build_release.py` and relevant behavior checks.
 5. Save the reviewed changes to main, then select **Actions > Publish release > Run workflow**.

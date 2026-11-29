@@ -117,7 +117,7 @@ def validate_guides():
             require((ROOT / target.split("#")[0]).is_file(), f"Broken link in {name}: {target}")
     arabic = (ROOT / "README.ar.md").read_text(encoding="utf-8")
     require('<div dir="rtl">' in arabic and "</div>" in arabic, "Missing Arabic direction")
-    for target in guides[:5]:
+    for target in guides:
         require(f"]({target})" in nav, f"Missing language choice: {target}")
 
 
