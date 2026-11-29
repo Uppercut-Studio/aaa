@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0 - 2026-11-29
+
+- Public name is now **@@@**; technical skill ID, repository path and package filenames are **aaa**.
+- Repository renamed with history and old-link redirects preserved. The changed technical ID requires the [1.x migration steps](docs/MIGRATING.md).
+- English, Simplified Chinese, Hindi, Spanish and Standard Arabic guides share an easy language switch. Portuguese remains available as an extra.
+- Arabic guide uses right-to-left layout. The same canonical multilingual instructions serve every package; language changes preserve the task and question count.
+- Removed the former wordmark from current instructions. Updated installation, maintenance and shortcut guidance.
+- Manual updates and optional GitHub release notices remain; no automatic cross-app installation or vendor-directory approval is implied.
+
 ## 1.2.0 - 2026-11-29
 
 - Explicit multilingual rules: follow the user's language, localize questions and definitions, preserve the literal command, and honor a separate deliverable language.

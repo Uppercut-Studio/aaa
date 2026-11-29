@@ -1,5 +1,13 @@
 # Release reviews
 
+## 2.0.0 - 2026-11-29
+
+This release changes naming, packaging and documentation. The substantive task-resumption behavior from 1.2.0 is unchanged. Earlier synthetic checks below were not rerun as cross-host tests for this version.
+
+Release checks cover the renamed skill frontmatter, metadata, UTF-8 translations, five-way relative language links, Arabic direction markup, package membership, CRC and canonical-body byte equality. The translations are AI-assisted and have not received independent native-speaker proofreading. No end-to-end installation, native-widget behavior or guaranteed language coverage is claimed.
+
+The public name is @@@ and the technical identifier is aaa. Former names in reviews below describe historical releases only. OpenAI directory submission still awaits publisher verification.
+
 ## 1.2.0 - 2026-11-29
 
 Two fresh assistant sessions read the actual updated canonical skill with synthetic conversation history and plain-chat-only capability. Neither was given an expected answer or asked to review the rules:

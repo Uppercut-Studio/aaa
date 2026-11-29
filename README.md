@@ -1,67 +1,65 @@
-![RETOM@@@R — three layers, one next step](docs/brand/banner.png)
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md)
 
-# Retomar
+# @@@
 
-**Pick up where you left off. Type `@@@`.**
+**Pick up where you left off.**
 
-One small, multilingual skill by **Uppercut Studio**: recover the thread, preserve decisions, take the next useful step.
+A small, multilingual skill by **Uppercut Studio** for returning to an interrupted task. Type `@@@` to recover the context and take one useful next step.
 
-[Download the latest release](https://github.com/Uppercut-Studio/retomar/releases/latest) · [Install: Claude / ChatGPT / Codex / Gemini](docs/INSTALL.md) · [Português](README.pt-BR.md)
+[Download the latest version](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Installation screenshots](docs/INSTALL.md) · [What's new](CHANGELOG.md) · [Português](README.pt-BR.md)
 
-## Start here
+## Start in three steps
 
-1. Choose your app in the [illustrated installation guide](docs/INSTALL.md).
-2. Enable Retomar and give it a task or use the existing conversation.
-3. Send `@@@`. It should offer useful progress, usually with zero or one question.
+1. Download the appropriate file below.
+2. Install it in your assistant and enable **@@@**.
+3. In a conversation with your task context, send `@@@` or `@@@ continue this task`.
 
-For more reliable punctuation-only activation, add the short [`@@@` instruction bridge](docs/SHORTCUT.md). If the app intercepts `@` or does not discover the skill, select Retomar in its skill picker first.
+Expect brief orientation, usually zero or one question, and a concrete next step. Switching this page's language changes the guide only. The assistant follows the language of your request; ask for another language whenever needed.
 
-## One skill, several installation paths
+## Choose your app
 
-| App | Package / method |
+VERSION in a filename means the release number. All packages use one canonical set of instructions.
+
+| App | Install |
 | --- | --- |
-| Claude | Import the skill ZIP; instructions fallback if skill import is unavailable |
-| ChatGPT / Work | Import the skill ZIP where enabled |
-| Custom GPT | Paste the generated instructions into **Instructions**, not just Knowledge |
-| Codex terminal / IDE | Put the skill folder in `.agents/skills/retomar/` |
-| Gemini app | Import `SKILL.md` or the universal ZIP through **Customize > Skills** |
-| Gemini CLI | Install the skill directory or use the documented command |
-| Other assistants | Paste the generated instructions into a supported instruction field or the current chat |
+| Claude | Import `aaa-skill-VERSION.zip` through **Plugins > Add > Upload plugin**, or your account's Skills upload |
+| ChatGPT / Work | Where available: **Plugins > Skills > Add > Upload from your computer**, using the skill ZIP |
+| Custom GPT | Paste `aaa-instructions-VERSION.txt` into the GPT's **Instructions**; name it **@@@** |
+| Codex terminal / IDE | Extract the skill folder to `.agents/skills/aaa/`; invoke `$aaa` once to confirm discovery |
+| Gemini app | Import `aaa-universal-VERSION.zip` through **Customize > Skills > Create > Upload**; alternatively upload its `SKILL.md` |
+| Gemini CLI | Extract the skill ZIP, then run `gemini skills install ./aaa --scope user` from its parent folder |
+| Other assistants | Paste the TXT instructions into a supported instruction field or the current conversation |
 
-All packages derive from the same [canonical SKILL.md](plugin/skills/retomar/SKILL.md), using the open [Agent Skills format](https://agentskills.io/specification). The universal ZIP places `SKILL.md` at its root; the skill ZIP provides a `retomar/` folder. The plain-text export contains the exact same instruction body, without YAML metadata. The plugin ZIP is for compatible plugin hosts and the OpenAI publication portal.
+For accounts still using editable Gemini Gems, paste the TXT into a Gem's instructions. If your chat has no skill installation, pasted instructions apply only where that context remains available. See the [full installation guide and screenshots (English)](docs/INSTALL.md).
 
-**Portable instructions do not mean one universal installer.** Menus, account eligibility, permissions, widgets and model behavior differ. Native installation has not been completed and tested end to end in every host; see [validation evidence](REVIEW.md).
+**The name is @@@.** The repository, filenames and technical skill ID use `aaa`, because those fields cannot use `@@@`. Updating from version 1.x? Follow the [short migration guide (English)](docs/MIGRATING.md).
 
-## Less friction after an interruption
+## What it does
 
-- Brief context and one useful next step.
-- One question at a time; at most three per round, including confirmations.
-- Native question widgets when available, short chat otherwise.
-- Unfamiliar terms explained inside the first question that depends on them.
-- A real project choice can check a previously explained concept; no separate quiz.
-- First interaction designed for about 30 seconds of reading/input, not guaranteed response time.
-- A short return point when work pauses.
+- Recovers available context without making you repeat confirmed decisions.
+- Asks one question at a time, at most three per round; interruptions and language switches do not reset the count.
+- Uses question widgets when available, short chat otherwise.
+- Explains unfamiliar terms inside the first question that depends on them.
+- May check a previously explained concept through a useful project choice; never forces a quiz.
+- Aims for about 30 seconds of reading/input to make progress. This is not a response-time guarantee.
+- Leaves a short return point when work pauses.
 
-Replies follow your language, including questions, definitions and options. A language switch preserves the task and question count. The skill can separately honor the requested language of a deliverable. Language quality depends on the host model; no claim of testing every language is made.
+## Languages and activation
 
-`@@@` is an instruction alias, not a global keyboard shortcut. It needs loaded or discoverable instructions and available task context. Installing it in one app does not install it in other accounts.
+The guide is available in English, Simplified Chinese for Mandarin readers, Hindi, Spanish and Standard Arabic, plus the retained Portuguese edition. These five primary languages were selected by total speakers, including second-language speakers; see [language scope and source (English)](docs/LANGUAGES.md).
+
+The skill can respond in other languages supported by your model. Questions, explanations and return points follow your language. A requested deliverable can use a different language. Translation quality depends on the host model; not every language has been tested.
+
+`@@@` needs loaded or discoverable instructions. If punctuation opens the app's picker, select the skill there. The [optional short-command bridge (English)](docs/SHORTCUT.md) improves discovery. Installing in one app does not install it in others.
 
 ## Updates
 
-On GitHub, choose **Watch > Custom > Releases** for optional notifications. Download each new version and replace/update Retomar through your app. For a custom GPT or older Gem, replace its instruction text. Manual imports do not update themselves. Keep personal additions separately so they survive replacement. Previous releases remain available for rollback.
+For optional notices, choose **Watch > Custom > Releases** on GitHub. Download the new version and use your app's replace/update flow. For a custom GPT or older Gem, replace the instruction text. Manual imports do not self-update. Keep personal additions separately; older releases remain available for rollback.
 
-Maintainers: edit the canonical skill, bump `plugin/plugin.json`, add a [changelog](CHANGELOG.md) entry, run `python scripts/build_release.py` and appropriate behavioral checks, then save the source to main. Use **Actions > Publish release > Run workflow**. The workflow builds, tags and publishes that exact revision without overwriting an existing release. Check the successful run and actual assets before announcing.
+## Privacy and publication
 
-Use patch versions for corrections, minor versions for compatible additions and major versions for incompatible changes. OpenAI directory updates need their own submission/review; publishing here does not update that directory.
+Instructions only: no server, telemetry or additional API key. The host's permissions, subscription and costs still apply. No permanent memory or closed-session background execution is promised.
 
-## Origin and publication
+This is Uppercut Studio's public source repository under the [MIT license](LICENSE). It grew from Rodrigo da Costa's personal `@@@` shortcut. OpenAI directory submission remains pending publisher verification; this repository does not imply endorsement by OpenAI, Anthropic or Google.
 
-Retomar was built from Rodrigo da Costa's existing personal `@@@` shortcut and substantially rewritten into this portable skill. It was not found as a preexisting installed Retomar product, nor copied from another public skill.
-
-This is the official **Uppercut Studio source and release repository**, under MIT. **OpenAI public-directory submission is still pending publisher identity verification.** A public GitHub release is not approval or endorsement by OpenAI, Anthropic or Google.
-
-## Privacy, support and license
-
-Instructions only: no server, telemetry, account connection or additional API key. The host's own subscription, tools and usage costs still apply. No permanent memory, closed-session background work or guaranteed productivity. See [Privacy](PRIVACY.md).
-
-[MIT license](LICENSE), copyright 2026 Uppercut Studio. Report problems through this repository's issues or rodrigo@uppercut.studio, using minimal examples without private conversation history.
+[Privacy (English)](PRIVACY.md) · [Validation limits (English)](REVIEW.md) · [Maintenance (English)](docs/MAINTAINING.md) · Support: rodrigo@uppercut.studio

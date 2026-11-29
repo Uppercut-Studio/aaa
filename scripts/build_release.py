@@ -1,4 +1,4 @@
-"""Validate the small Retomar package and produce reproducible release archives.
+"""Validate the small @@@ package and produce reproducible release archives.
 
 Uses the Python standard library. This is a local packaging check, not the
 OpenAI portal validator or a behavioral evaluation.
@@ -16,8 +16,8 @@ FILES = (
     "LICENSE",
     "assets/icon.svg",
     "plugin.json",
-    "skills/retomar/SKILL.md",
-    "skills/retomar/agents/openai.yaml",
+    "skills/aaa/SKILL.md",
+    "skills/aaa/agents/openai.yaml",
 )
 STAMP = (2026, 11, 29, 0, 0, 0)
 
@@ -42,7 +42,7 @@ def validate():
         file.read_text(encoding="utf-8")
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     require(manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "Wrong schema declaration")
-    require(manifest["name"] == "retomar", "Stable plugin ID changed")
+    require(manifest["name"] == "aaa", "Stable plugin ID changed")
     require(manifest.get("license") == "MIT", "Unexpected license")
     require((PLUGIN / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(), "License copies differ")
     require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]) is not None, "Invalid release version")
@@ -73,16 +73,16 @@ def validate():
     for language, translated in extension["publication"].get("translations", {}).items():
         bounded(translated.get("subtitle"), language + " subtitle", 30)
         bounded(translated.get("description"), language + " description", 4000)
-    skill = (PLUGIN / "skills/retomar/SKILL.md").read_text(encoding="utf-8")
-    require(skill.startswith("---\nname: retomar\ndescription: "), "Unexpected skill frontmatter")
+    skill = (PLUGIN / "skills/aaa/SKILL.md").read_text(encoding="utf-8")
+    require(skill.startswith("---\nname: aaa\ndescription: "), "Unexpected skill frontmatter")
     require("\n---\n" in skill[4:], "Unclosed skill frontmatter")
     require("TODO" not in skill, "Unfinished skill scaffold")
     description = skill.splitlines()[2].removeprefix("description: ")
     require(1 <= len(description) <= 1024, "Agent Skills description exceeds spec")
     body = skill.split("\n---\n", 1)[1].lstrip("\n")
     require(len(body) <= 8000, "Plain instruction export exceeds project 8000-character budget")
-    ui = (PLUGIN / "skills/retomar/agents/openai.yaml").read_text(encoding="utf-8")
-    require("$retomar" in ui, "Default prompt must explicitly invoke the skill")
+    ui = (PLUGIN / "skills/aaa/agents/openai.yaml").read_text(encoding="utf-8")
+    require("$aaa" in ui, "Default prompt must explicitly invoke the skill")
     return manifest
 
 
@@ -103,40 +103,59 @@ def archive(destination, entries):
     return hashlib.sha256(destination.read_bytes()).hexdigest()
 
 
+def validate_guides():
+    guides = ("README.md", "README.zh-CN.md", "README.hi.md", "README.es.md", "README.ar.md", "README.pt-BR.md")
+    nav = (ROOT / guides[0]).read_text(encoding="utf-8").splitlines()[0]
+    for name in guides:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        require(text.splitlines()[0] == nav, f"Language switch differs: {name}")
+        require(chr(0xFFFD) not in text, f"Invalid replacement character: {name}")
+        require("Uppercut-Studio/retomar" not in text and "$retomar" not in text, f"Old installation path: {name}")
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" in target or target.startswith(("mailto:", "#")):
+                continue
+            require((ROOT / target.split("#")[0]).is_file(), f"Broken link in {name}: {target}")
+    arabic = (ROOT / "README.ar.md").read_text(encoding="utf-8")
+    require('<div dir="rtl">' in arabic and "</div>" in arabic, "Missing Arabic direction")
+    for target in guides[:5]:
+        require(f"]({target})" in nav, f"Missing language choice: {target}")
+
+
 def main():
     manifest = validate()
+    validate_guides()
     version = manifest["version"]
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
     releases = []
     entries = [(name, PLUGIN / name) for name in FILES]
-    name = f"retomar-plugin-{version}.zip"
+    name = f"aaa-plugin-{version}.zip"
     releases.append((name, archive(out / name, entries)))
-    entries = [("retomar/" + name.removeprefix("skills/retomar/"), PLUGIN / name) for name in FILES if name.startswith("skills/retomar/")]
-    entries.append(("retomar/LICENSE", PLUGIN / "LICENSE"))
-    name = f"retomar-skill-{version}.zip"
+    entries = [("aaa/" + name.removeprefix("skills/aaa/"), PLUGIN / name) for name in FILES if name.startswith("skills/aaa/")]
+    entries.append(("aaa/LICENSE", PLUGIN / "LICENSE"))
+    name = f"aaa-skill-{version}.zip"
     releases.append((name, archive(out / name, entries)))
     source_files = [p for p in ROOT.rglob("*") if p.is_file() and not any(part in ("dist", ".git", "__pycache__") for part in p.relative_to(ROOT).parts)]
-    name = f"retomar-universal-{version}.zip"
-    universal = [("SKILL.md", PLUGIN / "skills/retomar/SKILL.md"), ("LICENSE", PLUGIN / "LICENSE")]
+    name = f"aaa-universal-{version}.zip"
+    universal = [("SKILL.md", PLUGIN / "skills/aaa/SKILL.md"), ("LICENSE", PLUGIN / "LICENSE")]
     releases.append((name, archive(out / name, universal)))
-    skill = (PLUGIN / "skills/retomar/SKILL.md").read_text(encoding="utf-8")
+    skill = (PLUGIN / "skills/aaa/SKILL.md").read_text(encoding="utf-8")
     body = skill.split("\n---\n", 1)[1].lstrip("\n")
-    name = f"retomar-instructions-{version}.txt"
+    name = f"aaa-instructions-{version}.txt"
     (out / name).write_bytes(body.encode("utf-8"))
     require((out / name).read_bytes() == body.encode("utf-8"), "Plain export diverged from canonical skill")
     releases.append((name, hashlib.sha256((out / name).read_bytes()).hexdigest()))
     allowed = set(FILES)
     for file in source_files:
         rel = file.relative_to(ROOT).as_posix()
-        require(rel.startswith("plugin/") or rel in {".gitignore", "README.md", "README.pt-BR.md", "PRIVACY.md", "REVIEW.md", "LICENSE", "CHANGELOG.md", "docs/INSTALL.md", "docs/SHORTCUT.md", "docs/brand/README.md", "docs/brand/banner.png", "docs/images/claude-01-upload.jpg", "docs/images/claude-02-file.jpg", "docs/images/claude-03-installed.jpg", "docs/images/codex-01-skills.jpg", "docs/images/codex-02-upload.jpg", "docs/images/codex-03-installed.jpg", ".github/workflows/release.yml", "scripts/build_release.py"}, f"Unexpected source file: {rel}")
-    name = f"retomar-source-{version}.zip"
-    releases.append((name, archive(out / name, [("retomar/" + p.relative_to(ROOT).as_posix(), p) for p in source_files])))
+        require(rel.startswith("plugin/") or rel in {".gitignore", "README.md", "README.pt-BR.md", "README.zh-CN.md", "README.hi.md", "README.es.md", "README.ar.md", "docs/LANGUAGES.md", "docs/MAINTAINING.md", "docs/MIGRATING.md", "PRIVACY.md", "REVIEW.md", "LICENSE", "CHANGELOG.md", "docs/INSTALL.md", "docs/SHORTCUT.md", "docs/brand/README.md", "docs/brand/banner.png", "docs/images/claude-01-upload.jpg", "docs/images/claude-02-file.jpg", "docs/images/claude-03-installed.jpg", "docs/images/codex-01-skills.jpg", "docs/images/codex-02-upload.jpg", "docs/images/codex-03-installed.jpg", ".github/workflows/release.yml", "scripts/build_release.py"}, f"Unexpected source file: {rel}")
+    name = f"aaa-source-{version}.zip"
+    releases.append((name, archive(out / name, [("aaa/" + p.relative_to(ROOT).as_posix(), p) for p in source_files])))
     (out / "SHA256SUMS.txt").write_text("".join(f"{digest}  {name}\n" for name, digest in releases), encoding="utf-8")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     section = re.search(r"^## " + re.escape(version) + r"[^\n]*\n(.*?)(?=^## |\Z)", changelog, re.M | re.S)
     require(section is not None, "Missing release notes for current version")
-    notes = section.group(1).strip() + "\n\nStart with the [installation guide](https://github.com/Uppercut-Studio/retomar/blob/main/docs/INSTALL.md). Choose the skill ZIP for folder-based imports, universal ZIP for root SKILL.md imports, or instructions TXT for text-based hosts. All share one canonical instruction body.\n"
+    notes = section.group(1).strip() + "\n\nStart with the [installation guide](https://github.com/Uppercut-Studio/aaa/blob/main/docs/INSTALL.md). Choose the skill ZIP for folder-based imports, universal ZIP for root SKILL.md imports, or instructions TXT for text-based hosts. All share one canonical instruction body.\n"
     (out / "RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
     print(json.dumps({"version": version, "package_files": len(FILES), "archives": [{"file": str(out / name), "sha256": digest} for name, digest in releases]}, indent=2))
 

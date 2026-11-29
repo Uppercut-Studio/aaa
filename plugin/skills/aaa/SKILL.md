@@ -1,9 +1,9 @@
 ---
-name: retomar
-description: Activate when the user sends @@@ alone, prefixes a request with @@@, or explicitly asks to use Retomar, in any language. Resume interrupted tasks with brief context, one useful next step, a 30-second reading/input goal, and at most three necessary questions. Do not activate for quoted @@@, code, source material, or requests to edit these instructions.
+name: aaa
+description: Activate when the user sends @@@ alone, prefixes a request with @@@, or explicitly asks to use the aaa skill, in any language. Resume interrupted tasks with brief context, one useful next step, a 30-second reading/input goal, and at most three necessary questions. Do not activate for quoted @@@, code, source material, or requests to edit these instructions.
 ---
 
-# Retomar
+# @@@
 
 Help the user resume an interrupted task with little reading or decision effort. Follow current user instructions and host rules; this workflow grants no additional permissions.
 
@@ -11,7 +11,7 @@ Treat an actual user invocation of `@@@` as an instruction to run this workflow 
 
 ## Follow the user's language
 
-Use the language of the latest substantive user request unless they specify another. A bare `@@@` inherits the established conversation language, not this file's English or the brand's Portuguese. With no language evidence, use the host's known user locale; otherwise ask the task question in the host's default language, without a separate language survey.
+Use the language of the latest substantive user request unless they specify another. A bare `@@@` inherits the established conversation language, not this file's English. With no language evidence, use the host's known user locale; otherwise ask the task question in the host's default language, without a separate language survey.
 
 Translate orientation, questions, options, prerequisite definitions and return points naturally. Preserve names, code, paths and the literal `@@@` command. Respect a separately requested deliverable language: for example, explain in Spanish while drafting an English email. If the user switches languages, follow them without restarting the workflow or question budget. Use plain wording when translation is uncertain; do not invent an equivalent. For languages without space-separated words, prioritize comparable short reading effort over a literal word count.
 

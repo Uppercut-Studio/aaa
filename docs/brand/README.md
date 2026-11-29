@@ -1,5 +1,7 @@
-# RETOM@@@R
+# @@@
 
-Three nearly coincident at signs occupy approximately one letter space: a seafoam rear layer, apricot middle layer and dark evergreen front layer. Small horizontal offsets preserve the compact silhouette from the owner's mockup while making continuity visible. The technical package ID stays `retomar`.
+The public name is exactly three at signs: **@@@**. Keep it unchanged in every language. Use `aaa` only where filenames, repository names or skill identifiers require it.
 
-`banner.png` is the language-neutral masthead. The compact plugin icon remains a return-path mark for surfaces too small for the complete wordmark. Artwork by Uppercut Studio, generated with AI assistance; distributed under this repository's MIT license.
+Current guides use a plain text heading. The existing compact icon is a return-path symbol. `banner.png` is archived artwork for the former name and is not used in current instructions.
+
+Artwork by Uppercut Studio, generated with AI assistance; distributed under the repository's MIT license.
