@@ -28,4 +28,4 @@ jobs:
             echo "Release already exists; no files or tags changed."
             exit 0
           fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Retomar $version" --notes-file dist/RELEASE_NOTES.md dist/retomar-*.zip dist/SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Retomar $version" --notes-file dist/RELEASE_NOTES.md dist/retomar-*.zip dist/retomar-instructions-*.txt dist/SHA256SUMS.txt

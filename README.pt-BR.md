@@ -1,51 +1,61 @@
-![Retomar — retome de onde parou](docs/brand/banner.png)
+![RETOM@@@R — três camadas, um próximo passo](docs/brand/banner.png)
 
 # Retomar
 
-Retome de onde parou.
+**Retome de onde parou. Digite `@@@`.**
 
-[Baixar](https://github.com/Uppercut-Studio/retomar/releases/latest) · [Instalar com prints](docs/INSTALL.md) · [Fixar o @@@](docs/SHORTCUT.md) · [Novidades](CHANGELOG.md)
+Uma skill multilíngue da **Uppercut Studio**: recupera o contexto, preserva decisões e ajuda a avançar.
 
-Uma skill da **Uppercut Studio** para voltar a uma tarefa interrompida: recupera o contexto disponível, preserva decisões confirmadas e direciona para um próximo passo útil.
+[Baixar última versão](https://github.com/Uppercut-Studio/retomar/releases/latest) · [Instalar: Claude / ChatGPT / Codex / Gemini](docs/INSTALL.md) · [English](README.md)
 
-## Como usar
+## Comece aqui
 
-Selecione Retomar no aplicativo ou use `$retomar` onde esse comando for aceito. Peça: "Me ajuda a retomar de onde parei."
+1. Escolha seu aplicativo no [guia com prints](docs/INSTALL.md).
+2. Habilite Retomar e informe uma tarefa, ou use a conversa em andamento.
+3. Envie `@@@`. A resposta deve apontar um próximo passo útil, geralmente com zero ou uma pergunta.
 
-O texto `@@@` funciona quando o aplicativo carregou ou consegue encontrar estas instruções. Não é um atalho universal de teclado. Se não for reconhecido, acione Retomar pelo nome primeiro.
+Para tornar a ativação mais confiável, acrescente o [bloco do comando curto](docs/SHORTCUT.md) às instruções do aplicativo. Se ele interceptar `@` ou não encontrar a skill, selecione Retomar pelo nome primeiro.
 
-## O que muda
+## Uma skill, caminhos diferentes
 
-- Contexto breve para voltar sem reler tudo.
-- Uma pergunta por vez, no máximo três por rodada.
-- Widgets de perguntas quando disponíveis; texto simples como alternativa.
-- Explicação curta de um termo na primeira pergunta que dependa de entendê-lo.
-- Um ponto de retomada concreto após interrupções.
-- Primeira interação pensada para cerca de 30 segundos de leitura e resposta, geralmente com zero ou uma pergunta.
-- Uma escolha real para aplicar um conceito já explicado, quando útil ao projeto; sem prova separada nem bloqueio para avançar.
+| Aplicativo | Como instalar |
+| --- | --- |
+| Claude | Importar o ZIP da skill |
+| ChatGPT / Work | Importar o ZIP onde esse recurso estiver habilitado |
+| GPT personalizado | Colar o texto exportado em **Instructions / Instruções** |
+| Codex no terminal / IDE | Pasta `.agents/skills/retomar/` no projeto |
+| Gemini aplicativo | Importar `SKILL.md` ou o ZIP universal em **Customize > Skills** |
+| Gemini CLI | Instalar a pasta da skill ou usar o comando do guia |
+| Outros assistentes | Colar as instruções num campo compatível ou na conversa atual |
 
-A skill acompanha o idioma da conversa. Não inclui servidor, conta adicional, chave de API ou integração paga. O plano, as ferramentas e os custos do aplicativo continuam valendo.
+Todos usam o mesmo arquivo de instruções no padrão aberto **Agent Skills**. O ZIP universal traz `SKILL.md` na raiz; o ZIP da skill contém a pasta `retomar/`. O TXT é gerado do mesmo conteúdo, sem os metadados do cabeçalho.
 
-## Instalação
+**Instruções portáteis não significam um instalador idêntico para todos.** Recursos e comportamento dependem da conta, do aplicativo e do modelo. A instalação completa ainda não foi testada em todos eles.
 
-Baixe a [última versão publicada](https://github.com/Uppercut-Studio/retomar/releases/latest). Para importar a skill, escolha `retomar-skill-VERSÃO.zip`. O ZIP de plugin é preparado para o portal da OpenAI; o ZIP de código-fonte contém o projeto editável. O código em desenvolvimento pode estar à frente do download publicado.
+## O que ela faz
 
-O plugin portátil fica em `plugin/`; a skill avulsa, em `plugin/skills/retomar/`. Em contas com upload de skills, o caminho é Plugins → Skills → Add → Upload from your computer. Os ZIPs são gerados pelo comando `python scripts/build_release.py`.
+- Contexto curto e uma ação útil.
+- Uma pergunta por vez; no máximo três por rodada.
+- Widgets quando disponíveis.
+- Termos explicados na primeira pergunta que depende deles.
+- Conceitos já explicados podem aparecer numa escolha real do projeto, sem prova separada.
+- Primeira interação pensada para cerca de 30 segundos de leitura e resposta.
+- Um ponto curto de retomada depois de uma interrupção.
 
-**Status:** preparada para envio; ainda não enviada, aprovada ou publicada no diretório oficial. O portal exige verificar a identidade do publicador antes do upload.
+Acompanha o idioma do usuário e pode produzir uma entrega em outro idioma solicitado. Trocar de idioma não reinicia a tarefa nem a contagem de perguntas. A qualidade da tradução depende do modelo; não foram testados todos os idiomas.
+
+`@@@` depende de instruções carregadas ou descobertas pelo aplicativo. Não é um atalho global de teclado, e instalar num aplicativo não instala nos demais.
 
 ## Atualizações
 
-Para receber avisos, neste repositório escolha **Watch → Custom → Releases** e salve. O GitHub envia conforme suas preferências de notificação. A inscrição é opcional; instalar a skill não inscreve ninguém.
+Escolha **Watch > Custom > Releases** neste repositório para receber avisos opcionais. Baixe a versão nova e atualize/substitua Retomar no aplicativo. Em um GPT personalizado ou Gem antigo, substitua o texto das instruções. Importações manuais não se atualizam sozinhas. Guarde personalizações separadamente; versões anteriores continuam disponíveis.
 
-Quando sair uma versão, baixe o novo ZIP e use a opção de atualizar/substituir do aplicativo. Importações manuais não se atualizam sozinhas. Se a conversa mantiver as instruções antigas, abra uma nova. Veja as mudanças no [histórico de versões](CHANGELOG.md); as versões anteriores continuam disponíveis.
+Para manter: editar a fonte única, aumentar a versão em `plugin/plugin.json`, registrar no [histórico](CHANGELOG.md), validar e salvar na main. Depois, **Actions > Publish release > Run workflow** gera a publicação daquela revisão.
 
-Para manter: alterar a skill, aumentar a versão em `plugin/plugin.json`, registrar a mudança no histórico e validar. Depois de salvar na branch main, use **Actions → Publish release → Run workflow** para gerar e publicar os pacotes. É possível repetir pelo botão **Actions → Publish release → Run workflow**. Confira o resultado antes de anunciar. Isso não substitui o envio e a revisão de cada atualização no diretório da OpenAI.
+## Origem e status
 
-## Limites e suporte
+Criada a partir do comando pessoal `@@@` de Rodrigo da Costa e reescrita como skill portátil. Não era uma Retomar já instalada nem uma skill pública de outra pessoa.
 
-Não oferece memória permanente, trabalho em segundo plano, tratamento médico nem garantia de produtividade. O comportamento depende do contexto, do modelo e das ferramentas disponíveis. Consulte [Privacidade](PRIVACY.md).
+Este é o repositório oficial da **Uppercut Studio**, com licença MIT. **A submissão ao diretório público da OpenAI ainda depende da verificação da empresa.** A publicação no GitHub não equivale à aprovação por OpenAI, Anthropic ou Google.
 
-Suporte: rodrigo@uppercut.studio. Envie apenas exemplos mínimos, sem dados privados.
-
-Licença [MIT](LICENSE): pode reutilizar e modificar, mantendo os avisos de autoria e licença da Uppercut Studio. Sugestões e correções podem entrar pelas issues e pull requests deste repositório.
+Sem servidor, telemetria ou chave de API adicional. Custos e permissões do aplicativo continuam valendo. [Privacidade](PRIVACY.md) · [Licença MIT](LICENSE) · Suporte: rodrigo@uppercut.studio.

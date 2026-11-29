@@ -77,6 +77,10 @@ def validate():
     require(skill.startswith("---\nname: retomar\ndescription: "), "Unexpected skill frontmatter")
     require("\n---\n" in skill[4:], "Unclosed skill frontmatter")
     require("TODO" not in skill, "Unfinished skill scaffold")
+    description = skill.splitlines()[2].removeprefix("description: ")
+    require(1 <= len(description) <= 1024, "Agent Skills description exceeds spec")
+    body = skill.split("\n---\n", 1)[1].lstrip("\n")
+    require(len(body) <= 8000, "Plain instruction export exceeds project 8000-character budget")
     ui = (PLUGIN / "skills/retomar/agents/openai.yaml").read_text(encoding="utf-8")
     require("$retomar" in ui, "Default prompt must explicitly invoke the skill")
     return manifest
@@ -113,6 +117,15 @@ def main():
     name = f"retomar-skill-{version}.zip"
     releases.append((name, archive(out / name, entries)))
     source_files = [p for p in ROOT.rglob("*") if p.is_file() and not any(part in ("dist", ".git", "__pycache__") for part in p.relative_to(ROOT).parts)]
+    name = f"retomar-universal-{version}.zip"
+    universal = [("SKILL.md", PLUGIN / "skills/retomar/SKILL.md"), ("LICENSE", PLUGIN / "LICENSE")]
+    releases.append((name, archive(out / name, universal)))
+    skill = (PLUGIN / "skills/retomar/SKILL.md").read_text(encoding="utf-8")
+    body = skill.split("\n---\n", 1)[1].lstrip("\n")
+    name = f"retomar-instructions-{version}.txt"
+    (out / name).write_bytes(body.encode("utf-8"))
+    require((out / name).read_bytes() == body.encode("utf-8"), "Plain export diverged from canonical skill")
+    releases.append((name, hashlib.sha256((out / name).read_bytes()).hexdigest()))
     allowed = set(FILES)
     for file in source_files:
         rel = file.relative_to(ROOT).as_posix()
@@ -123,7 +136,7 @@ def main():
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     section = re.search(r"^## " + re.escape(version) + r"[^\n]*\n(.*?)(?=^## |\Z)", changelog, re.M | re.S)
     require(section is not None, "Missing release notes for current version")
-    notes = section.group(1).strip() + "\n\nDownload retomar-skill-" + version + ".zip for skill import. See the README for installation and updates.\n"
+    notes = section.group(1).strip() + "\n\nStart with the [installation guide](https://github.com/Uppercut-Studio/retomar/blob/main/docs/INSTALL.md). Choose the skill ZIP for folder-based imports, universal ZIP for root SKILL.md imports, or instructions TXT for text-based hosts. All share one canonical instruction body.\n"
     (out / "RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
     print(json.dumps({"version": version, "package_files": len(FILES), "archives": [{"file": str(out / name), "sha256": digest} for name, digest in releases]}, indent=2))
 

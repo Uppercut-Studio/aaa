@@ -1,72 +1,67 @@
-![Retomar — retome de onde parou](docs/brand/banner.png)
+![RETOM@@@R — three layers, one next step](docs/brand/banner.png)
 
 # Retomar
 
-Pick up where you left off.
+**Pick up where you left off. Type `@@@`.**
 
-A small, instructions-only skill by **Uppercut Studio** for returning to an interrupted task. It recovers available context, preserves confirmed decisions, and focuses on one useful next step.
+One small, multilingual skill by **Uppercut Studio**: recover the thread, preserve decisions, take the next useful step.
 
-[Português](README.pt-BR.md)
+[Download the latest release](https://github.com/Uppercut-Studio/retomar/releases/latest) · [Install: Claude / ChatGPT / Codex / Gemini](docs/INSTALL.md) · [Português](README.pt-BR.md)
 
-[Download](https://github.com/Uppercut-Studio/retomar/releases/latest) · [Installation with screenshots](docs/INSTALL.md) · [Enable @@@](docs/SHORTCUT.md) · [What's new](CHANGELOG.md)
+## Start here
 
-## What it does
+1. Choose your app in the [illustrated installation guide](docs/INSTALL.md).
+2. Enable Retomar and give it a task or use the existing conversation.
+3. Send `@@@`. It should offer useful progress, usually with zero or one question.
 
-- Brief orientation, without recapping the entire project.
-- One question at a time; at most three questions per round.
-- Native question widgets when available, with a plain-chat fallback.
-- A short definition inside the first question that depends on an unfamiliar term.
-- A concrete return point after an interruption, without pretending to have permanent memory.
-- A first interaction designed for about 30 seconds of reading and input, usually zero or one question.
-- A short application of a previously explained concept when it helps the actual project decision; no separate quiz or learning gate.
+For more reliable punctuation-only activation, add the short [`@@@` instruction bridge](docs/SHORTCUT.md). If the app intercepts `@` or does not discover the skill, select Retomar in its skill picker first.
 
-## Use
+## One skill, several installation paths
 
-Select Retomar in a host that supports skills, or invoke `$retomar` where that syntax is supported. Then ask: "Help me pick up where we left off."
+| App | Package / method |
+| --- | --- |
+| Claude | Import the skill ZIP; instructions fallback if skill import is unavailable |
+| ChatGPT / Work | Import the skill ZIP where enabled |
+| Custom GPT | Paste the generated instructions into **Instructions**, not just Knowledge |
+| Codex terminal / IDE | Put the skill folder in `.agents/skills/retomar/` |
+| Gemini app | Import `SKILL.md` or the universal ZIP through **Customize > Skills** |
+| Gemini CLI | Install the skill directory or use the documented command |
+| Other assistants | Paste the generated instructions into a supported instruction field or the current chat |
 
-The text shortcut `@@@` is recognized only when the host has loaded or can discover these instructions. It is not a registered global keyboard shortcut. If it is not recognized, invoke Retomar by name first.
+All packages derive from the same [canonical SKILL.md](plugin/skills/retomar/SKILL.md), using the open [Agent Skills format](https://agentskills.io/specification). The universal ZIP places `SKILL.md` at its root; the skill ZIP provides a `retomar/` folder. The plain-text export contains the exact same instruction body, without YAML metadata. The plugin ZIP is for compatible plugin hosts and the OpenAI publication portal.
 
-The skill answers in your language. No account connection, server, API key, or additional paid integration is included. The host's own subscription, tool availability, permissions, and usage costs still apply.
+**Portable instructions do not mean one universal installer.** Menus, account eligibility, permissions, widgets and model behavior differ. Native installation has not been completed and tested end to end in every host; see [validation evidence](REVIEW.md).
 
-## Installation and publication
+## Less friction after an interruption
 
-The portable plugin is in `plugin/`. The standalone skill is in `plugin/skills/retomar/`.
+- Brief context and one useful next step.
+- One question at a time; at most three per round, including confirmations.
+- Native question widgets when available, short chat otherwise.
+- Unfamiliar terms explained inside the first question that depends on them.
+- A real project choice can check a previously explained concept; no separate quiz.
+- First interaction designed for about 30 seconds of reading/input, not guaranteed response time.
+- A short return point when work pauses.
 
-Download the [latest published release](https://github.com/Uppercut-Studio/retomar/releases/latest): choose its `retomar-skill-VERSION.zip` for skill upload. The plugin ZIP is prepared for the OpenAI publication portal; the source ZIP contains the editable project. Checksums accompany each release. Source on main can be newer than the latest successfully published package.
+Replies follow your language, including questions, definitions and options. A language switch preserves the task and question count. The skill can separately honor the requested language of a deliverable. Language quality depends on the host model; no claim of testing every language is made.
 
-For hosts that accept skill folders, install that complete folder using the host's supported skill installation workflow. For eligible ChatGPT accounts with skill uploading, use Plugins → Skills → Add → Upload from your computer and select the standalone skill ZIP.
+`@@@` is an instruction alias, not a global keyboard shortcut. It needs loaded or discoverable instructions and available task context. Installing it in one app does not install it in other accounts.
 
-**Publication status:** prepared for submission; not yet uploaded, reviewed, approved, or listed in the OpenAI public directory. A publisher identity must be verified before the portal accepts the upload. No official directory link is available yet.
+## Updates
 
-## Updates and notifications
+On GitHub, choose **Watch > Custom > Releases** for optional notifications. Download each new version and replace/update Retomar through your app. For a custom GPT or older Gem, replace its instruction text. Manual imports do not update themselves. Keep personal additions separately so they survive replacement. Previous releases remain available for rollback.
 
-Users: on this repository choose **Watch → Custom → Releases** and save. GitHub notification delivery follows your account settings. This is opt-in; installing Retomar does not subscribe anyone. Download each new skill ZIP and use your host's supported update/replace workflow; manual ZIP installs do not self-update. Start a new conversation if the host still has the old instructions loaded. The changelog explains what changed; previous releases remain available for rollback.
+Maintainers: edit the canonical skill, bump `plugin/plugin.json`, add a [changelog](CHANGELOG.md) entry, run `python scripts/build_release.py` and appropriate behavioral checks, then save the source to main. Use **Actions > Publish release > Run workflow**. The workflow builds, tags and publishes that exact revision without overwriting an existing release. Check the successful run and actual assets before announcing.
 
-Maintainers: edit the skill, increment `plugin/plugin.json` version, and add that version to [CHANGELOG.md](CHANGELOG.md). Run the local builder and relevant behavioral checks before saving to main. Choose **Actions → Publish release → Run workflow** to validate, build, tag that exact commit, and publish the ZIPs. It leaves existing releases untouched. **Actions → Publish release → Run workflow** can retry the current version. Check the successful run and actual release before announcing it. GitHub Actions must be enabled and permit the workflow's release write permission.
+Use patch versions for corrections, minor versions for compatible additions and major versions for incompatible changes. OpenAI directory updates need their own submission/review; publishing here does not update that directory.
 
-Use patch versions for corrections, minor versions for compatible behavior additions, and major versions for incompatible workflow changes. Never silently replace a published ZIP. OpenAI directory updates still require uploading the new plugin package and the applicable review; GitHub publication does not update that directory or installed copies automatically.
+## Origin and publication
 
-## Reproduce a release
+Retomar was built from Rodrigo da Costa's existing personal `@@@` shortcut and substantially rewritten into this portable skill. It was not found as a preexisting installed Retomar product, nor copied from another public skill.
 
-Run `python scripts/build_release.py`. It validates the package's local submission constraints, checks paths and assets, and creates deterministic ZIPs and SHA-256 hashes in `dist/`. The skill frontmatter can additionally be checked with OpenAI's skill-creator `quick_validate.py`.
+This is the official **Uppercut Studio source and release repository**, under MIT. **OpenAI public-directory submission is still pending publisher identity verification.** A public GitHub release is not approval or endorsement by OpenAI, Anthropic or Google.
 
-Local checks do not replace the portal's security scans, eligibility checks, or human review. Behavioral cases and observed results live in `REVIEW.md`; they are excluded from the installable plugin.
+## Privacy, support and license
 
-For updates, change the appropriate version, rerun checks and behavioral cases, upload a new ZIP to the same portal plugin, and publish only after the applicable checks/review. Do not change its stable `retomar` identifier for routine updates.
+Instructions only: no server, telemetry, account connection or additional API key. The host's own subscription, tools and usage costs still apply. No permanent memory, closed-session background work or guaranteed productivity. See [Privacy](PRIVACY.md).
 
-## Privacy and support
-
-See [Privacy](PRIVACY.md). Contact: rodrigo@uppercut.studio. Please send minimal, redacted examples when reporting a problem.
-
-## License and contributions
-
-[MIT](LICENSE), copyright 2026 Uppercut Studio. Reuse and modification are welcome with the copyright and license notice retained. Report reproducible problems or propose changes through this repository's issues and pull requests. Do not post private conversation history in public issues.
-
-## Official references
-
-- https://developers.openai.com/plugins/build/skills
-- https://developers.openai.com/plugins/build/plugins
-- https://developers.openai.com/plugins/deploy/submission
-- https://developers.openai.com/plugins/plugin-guidelines
-
-Built for compatible skill hosts. No endorsement, verification badge, directory approval, or ranking is claimed.
+[MIT license](LICENSE), copyright 2026 Uppercut Studio. Report problems through this repository's issues or rodrigo@uppercut.studio, using minimal examples without private conversation history.

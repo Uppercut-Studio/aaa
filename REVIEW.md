@@ -1,5 +1,16 @@
 # Release reviews
 
+## 1.2.0 - 2026-11-29
+
+Two fresh assistant sessions read the actual updated canonical skill with synthetic conversation history and plain-chat-only capability. Neither was given an expected answer or asked to review the rules:
+
+- Spanish task context with three prior answered questions and an interruption: produced only the requested three-line English meeting email, preserving Ana, the video call, tomorrow at 10:00, the sketch agenda and Luis's signature. No fourth question or claimed send.
+- Japanese task context with an unexplained compression term: recommended the reviewed 80 MB export within the 100 MB limit, explained lossy compression in Japanese and gave the next action. No unnecessary question or invented definition.
+
+These are limited synthetic behavior checks using the available assistant model, not independent Claude/Gemini model evaluations, native-widget tests, measured 30-second completion times or proof of coverage of every language. Earlier behavior checks below remain historical, not all rerun for 1.2.0.
+
+The builder validates frontmatter constraints, the plain instruction body's 8000-character project budget, exact canonical-body export, archive membership, CRC and per-file byte equality. The root-level universal ZIP contains only SKILL.md and LICENSE. Official Gemini documentation was checked for SKILL.md import and CLI installation; native account installation was not performed. Existing Claude/ChatGPT screenshots show upload forms only. OpenAI directory verification remains pending.
+
 ## 1.1.0 — 2026-11-29
 
 Three fresh assistant sessions read the updated packaged skill with synthetic task history, plain chat only, and no expected output supplied:

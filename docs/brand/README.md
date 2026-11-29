@@ -1,5 +1,5 @@
 # RETOM@@@R
 
-The wordmark makes the three-character command part of the name. Evergreen, warm ivory and a single apricot accent keep the interface calm and readable. The installable package ID remains `retomar`.
+Three overlapping at signs form a shallow stack: seafoam, apricot and coral. The visible offsets and shadows suggest continuity through interruptions. The name remains readable and the technical package ID stays `retomar`.
 
-`banner.png` is the README masthead. The compact plugin icon is a return-path mark for surfaces where the full wordmark would be too small. Artwork by Uppercut Studio, generated with AI assistance; distributed under the repository's MIT license.
+`banner.png` is the language-neutral masthead. The compact plugin icon remains a return-path mark for surfaces too small for the complete wordmark. Artwork by Uppercut Studio, generated with AI assistance; distributed under this repository's MIT license.

@@ -1,18 +1,26 @@
 # Make `@@@` easy to invoke
 
-Install Retomar first, then add the block below to the assistant's persistent instructions. Keep your existing instructions. This small bridge helps the assistant find Retomar even when skill discovery misses punctuation-only requests.
+Install Retomar, then add this optional block to the assistant's supported persistent instructions. Preserve existing instructions and replace only conflicting old rules for the same command.
 
 ```text
-When I send @@@ alone or at the start of a request, use the installed Retomar skill immediately. Do not ask what @@@ means. Ignore the token inside quotations, code, documents, or requests to edit the shortcut itself.
-If Retomar is unavailable, still help me resume: use only available context; give one short context cue and the next useful step. Aim for about 30 seconds of reading/input, usually zero or one question. Ask one question at a time, at most three per round, using question widgets when available. Explain unfamiliar prerequisites inside the first question that depends on them. If a relevant concept was already taught, one real project choice may check understanding and advance the task; skip quizzes when I need execution. Preserve confirmed decisions, never invent missing context or permission, and act on my answer.
+When I send @@@ alone or at the start of a request, use the installed Retomar skill immediately. Do not ask what @@@ means. Ignore it inside quotations, code, documents, or requests to edit the shortcut.
+Use my current language; a bare @@@ keeps our established language. Preserve task decisions and the question count across interruptions or language changes.
+If Retomar is unavailable, help me resume from available context: one short context cue, one useful next step, usually zero or one question. Aim for about 30 seconds of reading/input. Ask one question at a time, at most three per round, using question widgets when available. Define unfamiliar prerequisites inside the first dependent question. A real project choice may check a previously explained concept, but skip quizzes when I need execution. Never invent missing context or permission; act on my answer.
 ```
 
-**Claude:** Settings → Your Claude → Instructions (older layouts: Account → Instructions for Claude). The block applies to your conversations; project instructions can also host it for one project. Claude Code uses its own `CLAUDE.md` instructions.
+| Host | Where the bridge belongs |
+| --- | --- |
+| Claude | Settings > Your Claude > Instructions; older layouts may use Account |
+| Claude Code | Applicable `CLAUDE.md` |
+| Codex | Applicable project `AGENTS.md`, or user-wide `$CODEX_HOME/AGENTS.md` |
+| ChatGPT | Supported custom/project instructions; in a custom GPT the full export already includes activation rules |
+| Gemini CLI | Applicable `GEMINI.md` |
+| Gemini app | Use the native skill picker first; in an older editable Gem the full export already includes activation rules |
 
-**Codex:** append the block to the applicable `AGENTS.md`: the project root for that project, or `$CODEX_HOME/AGENTS.md` (normally `~/.codex/AGENTS.md`) for the user-wide default. A more specific instruction file may override it. Do not overwrite an existing file or duplicate old conflicting `@@@` rules.
+Do not overwrite an entire existing instruction file. More specific or higher-priority instructions can take precedence.
 
-**Check in a fresh conversation:** give a tiny task and a confirmed choice, then send `@@@`. You should get the next useful step, not a question about what the command means. Also check `@@@ continue this task` and that quoting the token does not activate it. Test again after changing instruction precedence or installing an update.
+**Check:** in a fresh conversation, give a small task and a confirmed choice, then send `@@@`. Also check a task after the command and a quoted example. Select Retomar by name if discovery fails, or use `$retomar` in Codex. Where the composer intercepts `@`, use its native picker instead.
 
-This is an instruction alias, not a registered keyboard shortcut or a guaranteed parser command. The host must load the instructions, and higher-priority rules still apply. If discovery fails, explicitly select Retomar once or use `$retomar` in Codex / the host's skill picker. Never claim permanent memory or automatic cross-account installation.
+This is an instruction alias, not a registered global shortcut or automatic cross-account installation. It cannot restore context the host never had or supply permanent memory.
 
-Sources: [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Claude instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features).
+Sources: [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Claude personalization](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features), [Gemini CLI skills and context](https://geminicli.com/docs/cli/skills/).
