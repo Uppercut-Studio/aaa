@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "retomar",
+  "version": "1.0.0",
+  "description": "Resume interrupted tasks with brief context, one next step, and at most three necessary questions.",
+  "homepage": "https://github.com/Uppercut-Studio/retomar",
+  "repository": "https://github.com/Uppercut-Studio/retomar",
+  "license": "MIT",
+  "author": {
+    "name": "Uppercut Studio",
+    "email": "rodrigo@uppercut.studio",
+    "url": "https://uppercut.studio"
+  },
+  "keywords": ["task-resumption", "focus", "context", "decisions", "productivity", "retomar"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Retomar",
+        "shortDescription": "Pick up where you left off",
+        "longDescription": "Return to an interrupted task with a short context cue and one useful next step. Retomar preserves confirmed decisions, asks one question at a time with a maximum of three per round, and explains an unfamiliar term inside the first question that depends on understanding it. It uses native question widgets when available and falls back to plain chat when needed. Replies follow your language.\n\nUse the Retomar skill or ask to resume your task. The @@@ text shortcut is recognized when the host makes these instructions available; it is not a universal keyboard shortcut.\n\nRetomar contains instructions only: no server, telemetry, external account connection, or paid API integration. It works with context available in the current host and does not provide permanent memory, background execution, medical treatment, or guaranteed productivity improvements. Tools, permissions, and widget availability depend on the host.",
+        "developerName": "Uppercut Studio",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/Uppercut-Studio/retomar",
+        "privacyPolicyURL": "https://github.com/Uppercut-Studio/retomar/blob/main/PRIVACY.md",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Help me pick up where we left off with one clear next step.",
+          "I was interrupted. Recover the decisions and ask only what blocks progress.",
+          "Resume this task with brief context and at most three necessary questions."
+        ],
+        "brandColor": "#173E43",
+        "brandColorDark": "#B8E1D6",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "publication": {
+        "release_notes": "Initial release: brief task recovery, one-question pacing, a three-question round limit, inline first-use definitions, and interruption-aware continuation.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Retome de onde parou",
+            "description": "Volte a uma tarefa interrompida com contexto breve e um próximo passo útil. Retomar preserva decisões confirmadas, faz uma pergunta por vez e no máximo três por rodada. Explica um termo desconhecido dentro da primeira pergunta cuja resposta dependa de entendê-lo. Usa os widgets de perguntas quando disponíveis e texto simples quando necessário.\n\nAcione a skill Retomar ou peça para retomar a tarefa. O atalho de texto @@@ funciona quando o aplicativo disponibiliza estas instruções; não é um atalho universal de teclado.\n\nContém apenas instruções: sem servidor, telemetria, conexão com contas externas ou integração com API paga. Usa o contexto disponível no aplicativo. Não oferece memória permanente, execução em segundo plano, tratamento médico ou garantia de produtividade. Ferramentas, permissões e widgets dependem do aplicativo."
+          }
+        }
+      }
+    }
+  }
+}

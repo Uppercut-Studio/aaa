@@ -1,0 +1,4 @@
+interface:
+  display_name: "Retomar"
+  short_description: "Resume a task with less mental effort"
+  default_prompt: "Use $retomar to pick up where we left off and unblock the next useful step."
