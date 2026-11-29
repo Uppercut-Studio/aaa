@@ -116,10 +116,15 @@ def main():
     allowed = set(FILES)
     for file in source_files:
         rel = file.relative_to(ROOT).as_posix()
-        require(rel.startswith("plugin/") or rel in {".gitignore", "README.md", "README.pt-BR.md", "PRIVACY.md", "REVIEW.md", "LICENSE", "scripts/build_release.py"}, f"Unexpected source file: {rel}")
+        require(rel.startswith("plugin/") or rel in {".gitignore", "README.md", "README.pt-BR.md", "PRIVACY.md", "REVIEW.md", "LICENSE", "CHANGELOG.md", "docs/INSTALL.md", "docs/SHORTCUT.md", "docs/brand/README.md", "docs/brand/banner.png", "docs/images/claude-01-upload.jpg", "docs/images/claude-02-file.jpg", "docs/images/claude-03-installed.jpg", "docs/images/codex-01-skills.jpg", "docs/images/codex-02-upload.jpg", "docs/images/codex-03-installed.jpg", ".github/workflows/release.yml", "scripts/build_release.py"}, f"Unexpected source file: {rel}")
     name = f"retomar-source-{version}.zip"
     releases.append((name, archive(out / name, [("retomar/" + p.relative_to(ROOT).as_posix(), p) for p in source_files])))
     (out / "SHA256SUMS.txt").write_text("".join(f"{digest}  {name}\n" for name, digest in releases), encoding="utf-8")
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    section = re.search(r"^## " + re.escape(version) + r"[^\n]*\n(.*?)(?=^## |\Z)", changelog, re.M | re.S)
+    require(section is not None, "Missing release notes for current version")
+    notes = section.group(1).strip() + "\n\nDownload retomar-skill-" + version + ".zip for skill import. See the README for installation and updates.\n"
+    (out / "RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
     print(json.dumps({"version": version, "package_files": len(FILES), "archives": [{"file": str(out / name), "sha256": digest} for name, digest in releases]}, indent=2))
 
 

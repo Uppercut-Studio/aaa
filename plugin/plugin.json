@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "retomar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Resume interrupted tasks with brief context, one next step, and at most three necessary questions.",
   "homepage": "https://github.com/Uppercut-Studio/retomar",
   "repository": "https://github.com/Uppercut-Studio/retomar",
@@ -34,7 +34,7 @@
         "logo": "./assets/icon.svg"
       },
       "publication": {
-        "release_notes": "Initial release: brief task recovery, one-question pacing, a three-question round limit, inline first-use definitions, and interruption-aware continuation.",
+        "release_notes": "Focus the first interaction on one useful decision within about 30 seconds of reading and input. Check previously explained concepts through a real project choice when useful; never add a quiz or exceed the three-question budget. This is a design goal, not a timing guarantee.",
         "translations": {
           "pt-BR": {
             "subtitle": "Retome de onde parou",

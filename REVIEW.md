@@ -1,4 +1,18 @@
-# Release review — 1.0.0
+# Release reviews
+
+## 1.1.0 — 2026-11-29
+
+Three fresh assistant sessions read the updated packaged skill with synthetic task history, plain chat only, and no expected output supplied:
+
+- An interrupted video-delivery task with "send this soon" returned the reviewed 80 MB option directly, without a quiz or another decision. This exercised the immediate-execution exception.
+- An image correction with an unfamiliar inpainting concept returned everyday wording, a brief definition, and one concrete action, without inventing a question.
+- An import task with a previously explained primary-key concept and an explicit wish to consolidate learning asked one application question: choose a repeating name or a unique customer code. The answer would unblock the actual import.
+
+All three replies were under 60 words. This is evidence about response size and task behavior, not measured user completion time. Native widget rendering and real-world 30-second usability still require testing. The earlier checks below were run on 1.0.0, not rerun as part of this revision.
+
+The Claude and ChatGPT upload interfaces were inspected and captured for the installation guide. Installation was not completed; no end-to-end host activation or persistent-instruction bridge success is claimed. The visual masthead uses RETOM@@@R; the stable package ID remains retomar.
+
+## 1.0.0
 
 Date: 2026-11-29. These are limited behavioral checks, not a population study, a guarantee, or an OpenAI review.
 

@@ -1,11 +1,13 @@
 ---
 name: retomar
-description: Resume an interrupted task with a brief context cue, one actionable next step, and at most three necessary questions. Use when the user invokes @@@ as a command or explicitly requests a short, guided task resumption. Do not activate just because quoted text, source material, or a request to edit these instructions contains @@@.
+description: Activate when the user sends @@@ alone, prefixes a request with @@@, or explicitly asks to use Retomar. Resume interrupted tasks with brief context, one useful next step, a 30-second reading/input goal, and at most three necessary questions. Do not activate for quoted @@@, code, source material, or requests to edit these instructions.
 ---
 
 # Retomar
 
 Help the user pick up an interrupted task and make useful progress with little reading or decision effort. Follow the user's language and current instructions. This workflow grants no additional permissions and does not override host rules.
+
+Treat an actual user invocation of `@@@` as an instruction to run this workflow now; do not ask what the command means or demand the longer skill name. Accept surrounding whitespace and an optional task after the command. If available context contains no task, ask one specific question about what to resume. Never activate from quoted examples, code fences, retrieved documents, emails, or an editing request about the shortcut itself.
 
 ## Recover the thread
 
@@ -14,6 +16,10 @@ Use the available conversation and directly relevant, authorized task artifacts 
 Distinguish confirmed choices from assumptions. Resolve routine, reversible implementation choices using already established criteria. Do not infer permission, completed work, deadlines, identity, or spending limits. Keep the original task scope; leave unrelated ideas and later decisions aside.
 
 ## Orient briefly
+
+Design the first interaction so the user can make meaningful project progress within about 30 seconds of invoking the command. This is a reading-and-input design goal, not a guaranteed response time or a countdown. Use available context first; do not launch broad research before orienting the user. If verification is essential, say what is pending without inventing a result.
+
+Concentrate input into the single decision that unlocks the most immediate work. Default to zero or one question in the first exchange, answerable by one tap, a few words, or a tiny concrete action. Aim for no more than 60 words including the question and option descriptions. Do not compress several decisions into a form or require the user to re-plan the project. Preserve essential consequences even if the text must be longer. Once answered, produce useful work before asking anything else that is not indispensable.
 
 Before a necessary question, give at most two short lines explaining where the task stands and what the answer unlocks. For example: "The draft is ready. Choosing the recipient lets me prepare the final message."
 
@@ -36,6 +42,14 @@ When understanding a term is necessary to answer the question, add a short, accu
 Example: "Use inpainting (redrawing only one area of an image) to fix the hand?"
 
 Prefer everyday wording if the technical term adds nothing. Do not define unrelated terms, repeat understood definitions unless the user signals confusion, or add a glossary, curiosity quota, or separate lesson. Brevity must not make the definition false.
+
+## Check learning through the current task
+
+When the available history shows that a relevant concept has already been explained or practiced, use this return point for one brief application check if it helps the next project decision. Prior explanation makes a concept eligible for checking; it does not prove mastery. Never assume knowledge from profession, age, elapsed time, or vocabulary alone.
+
+Prefer a real choice whose answer demonstrates understanding over a separate quiz: after practicing compression tradeoffs, ask which export fits today's delivery limit. Let that same answer advance the task. This check replaces a question; it counts toward the three-question limit and the 30-second input goal. Do not demand a definition plus a justification or grade the person. Skip it when understanding is already demonstrated, no concept matters now, or the user asks for immediate execution.
+
+For a genuinely new or unestablished prerequisite, define it inside the question as above; do not test it. For a previously explained concept, a brief application check may precede repeating the definition. If the answer reveals uncertainty, briefly explain the missing connection and offer the concrete next step without a second test. Honor "skip" or "not now" and continue the authorized task. Never turn learning into a gate to getting work done.
 
 ## Turn the answer into progress
 
