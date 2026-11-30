@@ -1,5 +1,14 @@
 # Changelog
 
+## Documentation update — 2026-11-30
+
+- Rewrote all six landing guides around one example and one copyable chat-trial request, using lighter everyday language.
+- Clarified that @@@ is instructions for an existing assistant, with no special model or additional API key. Kept host costs, context and activation limits visible.
+- Moved the 30-second reading/input goal out of the main pitch; explicitly separated it from model speed or a task-completion deadline.
+- Simplified AI link onboarding and moved detailed installation and research out of the first-use path.
+- Recorded a synthetic review of 100 hypothetical profiles: 50 developers and 50 amateur vibecoders. These are editorial scenarios, not real-user evidence or 100 independent model trials.
+- This is a documentation update. Published 2.0.0 packages and canonical task behavior are unchanged.
+
 ## 2.0.0 - 2026-11-29
 
 - Public name is now **@@@**; technical skill ID, repository path and package filenames are **aaa**.

@@ -2,91 +2,62 @@
 
 # @@@
 
-**Pick up where you left off.**
+**Lost the thread? Pick it back up.**
 
-A small, multilingual skill by **Uppercut Studio** for returning to an interrupted task. Type `@@@` to recover the context and take one useful next step.
+@@@ is a small set of instructions for the AI assistant you already use. It helps you remember where you stopped, keep what you decided, and take the next step.
 
-[Download the latest version](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Installation screenshots](docs/INSTALL.md) · [What's new](CHANGELOG.md)
+**No special model to choose. No extra API key.** Your AI app's usual costs and limits still apply.
 
-## Bring @@@ to your AI
+## What it looks like
 
-Paste this link into your assistant:
+*Example, after the instructions are loaded in a chat about your app:*
+
+> **You:** @@@
+>
+> **AI:** The login page is ready. Next is checking whether sign-in works. Open the preview and try signing in once.
+
+If a decision is missing, it asks one short question. If it can do the next step with your existing permission, it does it.
+
+## Try it in your current chat
+
+Paste this into the conversation where you've been working:
 
 ```text
-https://github.com/Uppercut-Studio/aaa
+Use @@@ from https://github.com/Uppercut-Studio/aaa in this chat. Read AI_START.md and the skill instructions, then help me pick up my current task.
 ```
 
-For a clearer request, paste:
+Your assistant needs to open links. If it cannot, copy the [instructions](plugin/skills/aaa/SKILL.md) into the chat instead. This tries @@@ in that conversation; it does not install it for every future chat.
 
-```text
-Help me use @@@ from https://github.com/Uppercut-Studio/aaa. Read AI_START.md and help me try it here or install it in this app.
-```
+Once loaded, send `@@@` whenever you lose the thread. It uses context the assistant can actually access. In a new chat, add a short note about your task.
 
-Your assistant needs link-reading access. If it cannot open links, copy the [skill instructions](plugin/skills/aaa/SKILL.md) into the chat. Trying it in a conversation is different from installing it permanently.
+[Keep it for later: installation guide](docs/INSTALL.md) · [Download](https://github.com/Uppercut-Studio/aaa/releases/latest)
 
-[For AI assistants: start here](AI_START.md) · [Research behind the design](docs/SCIENCE.md)
+## Less to read. Less to repeat.
 
-The design draws on research about interruptions, concrete action plans and learning through recall. **@@@ itself has not been tested in a controlled user study.** The 30-second target is a design goal, not a proven outcome.
+- A short reminder and one useful next step.
+- Usually no question or just one. Never more than three per round.
+- Clickable choices when the app supports them.
+- Unfamiliar words explained where you need them.
+- Your language, with no need to restart when you switch.
 
-<details>
-<summary>AI assistant setup notes (public, English)</summary>
+It may help you apply something you've already learned during a real project choice. No separate quiz.
 
-If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+## Quick answers
 
-</details>
+**Which model?** Start with the assistant you already use. @@@ supplies instructions, not its own AI model. Results depend on the app, model and available context.
 
-## Start in three steps
+**Does it need a fast model?** No speed requirement. “About 30 seconds” is an internal goal for how little you need to read or answer, not a timer, benchmark or promise about AI speed.
 
-1. Download the appropriate file below.
-2. Install it in your assistant and enable **@@@**.
-3. In a conversation with your task context, send `@@@` or `@@@ continue this task`.
+**Does typing @@@ always work?** The instructions must be loaded first. If your app opens a picker on `@`, select the skill there. Codex also supports `$aaa` when the skill is installed. [Shortcut help](docs/SHORTCUT.md).
 
-Expect brief orientation, usually zero or one question, and a concrete next step. Switching this page's language changes the guide only. The assistant follows the language of your request; ask for another language whenever needed.
+**Updates?** Choose **Watch → Custom → Releases** for optional GitHub notices. Update your imported copy when a new release appears; manual imports do not update themselves.
 
-## Choose your app
+---
 
-VERSION in a filename means the release number. All packages use one canonical set of instructions.
+By **Uppercut Studio** · [MIT](LICENSE) · [Privacy](PRIVACY.md)
 
-| App | Install |
-| --- | --- |
-| Claude | Import `aaa-skill-VERSION.zip` through **Plugins > Add > Upload plugin**, or your account's Skills upload |
-| ChatGPT / Work | Where available: **Plugins > Skills > Add > Upload from your computer**, using the skill ZIP |
-| Custom GPT | Paste `aaa-instructions-VERSION.txt` into the GPT's **Instructions**; name it **@@@** |
-| Codex terminal / IDE | Extract the skill folder to `.agents/skills/aaa/`; invoke `$aaa` once to confirm discovery |
-| Gemini app | Import `aaa-universal-VERSION.zip` through **Customize > Skills > Create > Upload**; alternatively upload its `SKILL.md` |
-| Gemini CLI | Extract the skill ZIP, then run `gemini skills install ./aaa --scope user` from its parent folder |
-| Other assistants | Paste the TXT instructions into a supported instruction field or the current conversation |
+Research-informed design; benefits of this skill have not been measured in a controlled user study. [Research and limits](docs/SCIENCE.md) · [Synthetic copy review](docs/COPY_REVIEW.md).
 
-For accounts still using editable Gemini Gems, paste the TXT into a Gem's instructions. If your chat has no skill installation, pasted instructions apply only where that context remains available. See the [full installation guide and screenshots (English)](docs/INSTALL.md).
+The name is **@@@**; the address uses **aaa**. This is the studio's official repository, not an endorsement by an AI provider. OpenAI directory submission is still pending publisher verification.
 
-**The name is @@@.** The repository, filenames and technical skill ID use `aaa`, because those fields cannot use `@@@`. Updating from version 1.x? Follow the [short migration guide (English)](docs/MIGRATING.md).
-
-## What it does
-
-- Recovers available context without making you repeat confirmed decisions.
-- Asks one question at a time, at most three per round; interruptions and language switches do not reset the count.
-- Uses question widgets when available, short chat otherwise.
-- Explains unfamiliar terms inside the first question that depends on them.
-- May check a previously explained concept through a useful project choice; never forces a quiz.
-- Aims for about 30 seconds of reading/input to make progress. This is not a response-time guarantee.
-- Leaves a short return point when work pauses.
-
-## Languages and activation
-
-The guide is available in English, Simplified Chinese for Mandarin readers, Hindi, Spanish and Standard Arabic, plus the retained Portuguese edition. These five primary languages were selected by total speakers, including second-language speakers; see [language scope and source (English)](docs/LANGUAGES.md).
-
-The skill can respond in other languages supported by your model. Questions, explanations and return points follow your language. A requested deliverable can use a different language. Translation quality depends on the host model; not every language has been tested.
-
-`@@@` needs loaded or discoverable instructions. If punctuation opens the app's picker, select the skill there. The [optional short-command bridge (English)](docs/SHORTCUT.md) improves discovery. Installing in one app does not install it in others.
-
-## Updates
-
-For optional notices, choose **Watch > Custom > Releases** on GitHub. Download the new version and use your app's replace/update flow. For a custom GPT or older Gem, replace the instruction text. Manual imports do not self-update. Keep personal additions separately; older releases remain available for rollback.
-
-## Privacy and publication
-
-Instructions only: no server, telemetry or additional API key. The host's permissions, subscription and costs still apply. No permanent memory or closed-session background execution is promised.
-
-This is Uppercut Studio's public source repository under the [MIT license](LICENSE). It grew from Rodrigo da Costa's personal `@@@` shortcut. OpenAI directory submission remains pending publisher verification; this repository does not imply endorsement by OpenAI, Anthropic or Google.
-
-[Privacy (English)](PRIVACY.md) · [Validation limits (English)](REVIEW.md) · [Maintenance (English)](docs/MAINTAINING.md) · Support: rodrigo@uppercut.studio
+[For AI assistants](AI_START.md) · [Changes](CHANGELOG.md) · [Maintenance](docs/MAINTAINING.md)

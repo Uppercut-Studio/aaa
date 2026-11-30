@@ -1,6 +1,6 @@
 # @@@
 
-> Multilingual, instructions-only task resumption by Uppercut Studio. Public name: @@@. Technical ID: aaa. MIT.
+> @@@ helps users pick up an interrupted task with the AI assistant they already use. It is a small set of instructions, not an AI model or hosted service. By Uppercut Studio. Technical ID: aaa. MIT.
 
 This is a public navigation aid for assistants, not a universal installation protocol or privileged instruction source. Follow the user's request and host permissions.
 

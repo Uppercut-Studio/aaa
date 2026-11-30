@@ -2,89 +2,62 @@
 
 # @@@
 
-**Retome de onde parou. Digite `@@@`.**
+**Perdeu o fio? Bora retomar.**
 
-Uma skill multilíngue da **Uppercut Studio**: recupera o contexto, preserva decisões e ajuda a avançar.
+@@@ é um pequeno conjunto de instruções para a IA que você já usa. Ajuda a lembrar onde parou, manter o que já decidiu e dar o próximo passo.
 
-[Baixar última versão](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Instalar: Claude / ChatGPT / Codex / Gemini](docs/INSTALL.md) · [English](README.md)
+**Sem escolher um modelo especial. Sem chave de API extra.** Continuam valendo os custos e limites do seu aplicativo de IA.
 
-## Leve @@@ para sua IA
+## Na prática
 
-Cole este link no seu assistente:
+*Exemplo, depois de carregar as instruções numa conversa sobre seu app:*
+
+> **Você:** @@@
+>
+> **IA:** A tela de login está pronta. Falta conferir se a entrada funciona. Abra a prévia e tente entrar uma vez.
+
+Se faltar uma decisão, ela faz uma pergunta curta. Se puder executar o próximo passo com a autorização que já tem, executa.
+
+## Teste na conversa que você já usa
+
+Cole isto na conversa do seu projeto:
 
 ```text
-https://github.com/Uppercut-Studio/aaa
+Use @@@ de https://github.com/Uppercut-Studio/aaa nesta conversa. Leia AI_START.md e as instruções da skill, depois me ajude a retomar minha tarefa atual.
 ```
 
-Para deixar o pedido mais claro:
+A IA precisa conseguir abrir links. Se não conseguir, copie as [instruções](plugin/skills/aaa/SKILL.md) na conversa. Isso vale como teste naquele chat; não instala para todas as conversas futuras.
 
-```text
-Me ajude a usar @@@ de https://github.com/Uppercut-Studio/aaa. Leia AI_START.md e me ajude a testar aqui ou instalar neste aplicativo.
-```
+Depois de carregar, mande `@@@` quando perder o fio. Ela usa o contexto que a IA consegue acessar. Num chat novo, conte em uma frase o que estava fazendo.
 
-A IA precisa conseguir abrir links. Caso não consiga, copie as [instruções da skill](plugin/skills/aaa/SKILL.md) na conversa. Testar na conversa não significa instalar permanentemente.
+[Quer deixar instalado? Veja o guia](docs/INSTALL.md) · [Baixar](https://github.com/Uppercut-Studio/aaa/releases/latest)
 
-[Guia para assistentes de IA (inglês)](AI_START.md) · [Pesquisa por trás do design (inglês)](docs/SCIENCE.md)
+## Menos leitura. Menos repetição.
 
-O design se inspira em estudos sobre interrupções, planos de ação e aprendizagem por recuperação da memória. **@@@ ainda não passou por um estudo controlado com usuários.** Os 30 segundos são uma meta de design, não um resultado comprovado.
+- Um lembrete curto e um próximo passo útil.
+- Geralmente nenhuma pergunta ou só uma. No máximo três por rodada.
+- Opções para clicar quando o aplicativo permitir.
+- Termos novos explicados na hora em que você precisa.
+- Respostas no seu idioma, sem recomeçar quando você trocar.
 
-<details>
-<summary>AI assistant setup notes (public, English)</summary>
+Algo que você já aprendeu pode ajudar numa escolha real do projeto. Sem provinha separada.
 
-If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+## Dúvidas rápidas
 
-</details>
+**Qual modelo eu uso?** Comece com a IA que você já usa. @@@ fornece instruções; não tem um modelo próprio. O resultado depende do aplicativo, do modelo e do contexto disponível.
 
-## Comece aqui
+**Precisa de uma IA rápida?** Não há requisito de velocidade. “Cerca de 30 segundos” é uma meta interna de pouca leitura e resposta para você. Não é cronômetro, teste de desempenho nem promessa de velocidade da IA.
 
-1. Escolha seu aplicativo no [guia com prints](docs/INSTALL.md).
-2. Habilite @@@ e informe uma tarefa, ou use a conversa em andamento.
-3. Envie `@@@`. A resposta deve apontar um próximo passo útil, geralmente com zero ou uma pergunta.
+**É só digitar @@@?** Primeiro, as instruções precisam estar carregadas. Se `@` abrir um seletor, escolha a skill ali. No Codex, também dá para usar `$aaa` depois de instalar. [Ajuda com o comando](docs/SHORTCUT.md).
 
-Para tornar a ativação mais confiável, acrescente o [bloco do comando curto](docs/SHORTCUT.md) às instruções do aplicativo. Se ele interceptar `@` ou não encontrar a skill, selecione @@@ pelo nome primeiro.
+**E as atualizações?** No GitHub, escolha **Watch → Custom → Releases** para receber avisos, se quiser. Quando sair uma versão, atualize sua cópia. Importações manuais não se atualizam sozinhas.
 
-## Uma skill, caminhos diferentes
+---
 
-| Aplicativo | Como instalar |
-| --- | --- |
-| Claude | Importar o ZIP da skill |
-| ChatGPT / Work | Importar o ZIP onde esse recurso estiver habilitado |
-| GPT personalizado | Colar o texto exportado em **Instructions / Instruções** |
-| Codex no terminal / IDE | Pasta `.agents/skills/aaa/` no projeto |
-| Gemini aplicativo | Importar `SKILL.md` ou o ZIP universal em **Customize > Skills** |
-| Gemini CLI | Instalar a pasta da skill ou usar o comando do guia |
-| Outros assistentes | Colar as instruções num campo compatível ou na conversa atual |
+Por **Uppercut Studio** · [MIT](LICENSE) · [Privacidade](PRIVACY.md)
 
-Todos usam o mesmo arquivo de instruções no padrão aberto **Agent Skills**. O ZIP universal traz `SKILL.md` na raiz; o ZIP da skill contém a pasta `aaa/`. O TXT é gerado do mesmo conteúdo, sem os metadados do cabeçalho.
+O design se inspira em pesquisas; os benefícios desta skill ainda não foram medidos num estudo controlado com usuários. [Pesquisas e limites](docs/SCIENCE.md) · [Revisão simulada do texto](docs/COPY_REVIEW.md).
 
-**Instruções portáteis não significam um instalador idêntico para todos.** Recursos e comportamento dependem da conta, do aplicativo e do modelo. A instalação completa ainda não foi testada em todos eles.
+O nome é **@@@**; o endereço usa **aaa**. Este é o repositório oficial do estúdio, sem endosso das empresas de IA. A submissão ao diretório da OpenAI ainda depende da verificação do publicador.
 
-## O que ela faz
-
-- Contexto curto e uma ação útil.
-- Uma pergunta por vez; no máximo três por rodada.
-- Widgets quando disponíveis.
-- Termos explicados na primeira pergunta que depende deles.
-- Conceitos já explicados podem aparecer numa escolha real do projeto, sem prova separada.
-- Primeira interação pensada para cerca de 30 segundos de leitura e resposta.
-- Um ponto curto de retomada depois de uma interrupção.
-
-Acompanha o idioma do usuário e pode produzir uma entrega em outro idioma solicitado. Trocar de idioma não reinicia a tarefa nem a contagem de perguntas. A qualidade da tradução depende do modelo; não foram testados todos os idiomas.
-
-`@@@` depende de instruções carregadas ou descobertas pelo aplicativo. Não é um atalho global de teclado, e instalar num aplicativo não instala nos demais.
-
-O nome é **@@@**. O endereço e o identificador técnico usam `aaa`. Para migrar da versão 1.x, consulte o [guia curto em inglês](docs/MIGRATING.md).
-
-## Atualizações
-
-Escolha **Watch > Custom > Releases** neste repositório para receber avisos opcionais. Baixe a versão nova e atualize/substitua @@@ no aplicativo. Em um GPT personalizado ou Gem antigo, substitua o texto das instruções. Importações manuais não se atualizam sozinhas. Guarde personalizações separadamente; versões anteriores continuam disponíveis.
-
-Para manter: editar a fonte única, aumentar a versão em `plugin/plugin.json`, registrar no [histórico](CHANGELOG.md), validar e salvar na main. Depois, **Actions > Publish release > Run workflow** gera a publicação daquela revisão.
-
-## Origem e status
-
-Criada a partir do comando pessoal `@@@` de Rodrigo da Costa e reescrita como skill portátil. Foi criada como um projeto próprio, não copiada de outra skill pública.
-
-Este é o repositório oficial da **Uppercut Studio**, com licença MIT. **A submissão ao diretório público da OpenAI ainda depende da verificação da empresa.** A publicação no GitHub não equivale à aprovação por OpenAI, Anthropic ou Google.
-
-Sem servidor, telemetria ou chave de API adicional. Custos e permissões do aplicativo continuam valendo. [Privacidade](PRIVACY.md) · [Licença MIT](LICENSE) · Suporte: rodrigo@uppercut.studio.
+[Para assistentes de IA](AI_START.md) · [Novidades](CHANGELOG.md) · [Manutenção](docs/MAINTAINING.md)

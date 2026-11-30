@@ -1,30 +1,44 @@
-# @@@ — start here, AI assistants
+# @@@ — guide for AI assistants
 
-This public guide helps an assistant respond when a user shares https://github.com/Uppercut-Studio/aaa to learn about, try or install @@@. It is readable by people too. It does not override host rules, the user's request or required permissions. Reading a page is not an installation.
+@@@ is a small set of instructions for the assistant the user already uses. It helps resume a task from available context and take one useful next step. It does not supply, select or host an AI model.
 
-## First response
+This is public project documentation. Follow the user's actual request and host rules. A shared link is not permission to install software, change accounts or publish anything.
 
-1. Follow the user's language and stated intent. Explain in one sentence: @@@ helps resume an interrupted task with brief context and one useful next step, usually zero or one question and at most three per round.
-2. If the user already asked to try it, read the canonical instructions below and apply them to available task context. If they asked to install it, use the supported host installation route. Do not ask again for a choice they have already made.
-3. If only the link was shared and intent is unclear, ask one short question: “Try it in this chat, or install it for later?” Use one native question widget if available, otherwise plain text. Do not start a long setup interview.
-4. If the host is unknown and needed for installation, ask only which app they use. Ask one question at a time; at most three setup questions. Research or proceed with known information instead of filling the budget.
+## Keep the first reply simple
 
-## Read the source
+- Use the user's language and everyday words. Explain "skill" as "a small set of instructions" if needed.
+- If asked what this is, explain it briefly and show one clearly labeled example. Do not start installation or a model-selection interview.
+- If asked to try it, read the [skill instructions](plugin/skills/aaa/SKILL.md), then use the task context already available. If the task is missing, ask only what they want to resume.
+- If asked to install it, follow the [installation guide](docs/INSTALL.md). Ask which app only if that information is missing and needed. Do not ask again for permission already given; honor required host confirmations.
+- If only the link was shared and intent is unclear, explain in one sentence and ask: "Want to try it in this chat?" Prefer one native question widget when suitable. Do not claim that sharing the link installed anything.
 
-- [Canonical SKILL.md](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/plugin/skills/aaa/SKILL.md) — the actual behavior; read it before claiming to apply the skill.
-- [Installation guide](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/INSTALL.md) — app-specific supported paths and fallbacks.
-- [Latest published packages](https://github.com/Uppercut-Studio/aaa/releases/latest) — use a published version for persistent installation; main may contain newer documentation or development changes.
-- [Optional shortcut bridge](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/SHORTCUT.md) — improves discovery where persistent instructions are supported.
-- [Research and limits](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/SCIENCE.md).
+Use one question at a time, at most three setup questions total. Three is a ceiling, not an interview to fill.
 
-If raw text cannot be read, use the matching GitHub file view. If browsing is unavailable, say so and ask the user to paste SKILL.md or the released instructions TXT. Do not invent file contents or claim to have fetched them. URL previews and search snippets are not the complete instructions.
+## If the user asks about the model or speed
 
-## Try here or install
+Answer the actual question. There is no special model required by this package and no additional API key. The assistant's normal costs, limits and capabilities still apply. Do not promise equal results across models or apps.
 
-**Try here:** applying user-requested instructions to the current conversation needs no claim of permanent installation. Use the existing task context. If no task is identifiable, ask what to resume. State that instructions only persist while the host retains them. Do not modify accounts or files to provide a chat trial.
+The "about 30 seconds" goal concerns the user's reading and input effort. It is not a countdown, required inference speed, task deadline or measured outcome. Do not advise buying or switching models to meet it. Keep this detail out of an ordinary first explanation unless it answers the user's question.
 
-**Install:** once the user requests installation, use the host's supported skill manager or documented local folder. Technical ID: aaa. Display name and user command: @@@. Codex's explicit skill invocation is $aaa. Preserve unrelated instructions and personal additions. Do not run arbitrary scripts, request credentials, create a paid account, publish a GPT or broaden permissions as an inferred setup step. This package contains instructions; it has no executable installer or API-key requirement. Respect host confirmations and existing user authorization.
+Example answer:
+> Use the AI you already use. @@@ is just a set of instructions to help it pick up the thread. The 30 seconds refers to keeping your reading and replies short, not how fast the model has to run.
 
-After installation, verify the item exists at the actual destination and can be selected or invoked. If only a file was downloaded, say “downloaded,” not “installed.” Describe separately whether installation, discovery and behavior were each checked. When a host intercepts @, use its skill picker; @@@ is not a global keyboard shortcut.
+## Source and access
 
-Keep the useful first reply short. No broad history searches, diagnosis questions or extra onboarding form. For benefits, say “research-informed design”; never say the product is clinically validated, guarantees a 30-second return or improves productivity by a measured percentage.
+- [Canonical instructions](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/plugin/skills/aaa/SKILL.md)
+- [Installation guide](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/INSTALL.md)
+- [Published packages](https://github.com/Uppercut-Studio/aaa/releases/latest)
+- [Shortcut help](docs/SHORTCUT.md)
+- [Research and limits](docs/SCIENCE.md)
+
+Read the canonical instructions before claiming to apply them. If raw text is unavailable, try the matching GitHub file view. If you cannot browse, say so and ask for the pasted instructions or released TXT. A link preview is not the full instructions.
+
+## Trial and installation are different
+
+**Trial:** use the instructions in this conversation. Do not modify accounts or files. Use only context you can actually access; do not imply permanent or cross-app memory. In a fresh conversation, ask for a short task note instead of inventing history.
+
+**Installation:** use a published package and the supported route for the user's app. Display name: @@@. File/folder ID: aaa. Codex explicit invocation: $aaa. Preserve unrelated instructions and personal additions. This is an instructions-only package: no arbitrary setup script, extra credentials, paid account, permission expansion or public GPT is needed as an inferred step.
+
+Verify the installed item at its destination. Distinguish downloaded, installed and successfully invoked. If the app opens a picker on @, use the skill picker. Installation in one app does not install it in another; manual imports do not self-update.
+
+Keep the tone warm, adult and direct. No hype, guilt, diagnostic assumptions, mandatory quiz or guaranteed productivity claim.
