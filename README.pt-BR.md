@@ -8,6 +8,33 @@ Uma skill multilíngue da **Uppercut Studio**: recupera o contexto, preserva dec
 
 [Baixar última versão](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Instalar: Claude / ChatGPT / Codex / Gemini](docs/INSTALL.md) · [English](README.md)
 
+## Leve @@@ para sua IA
+
+Cole este link no seu assistente:
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+Para deixar o pedido mais claro:
+
+```text
+Me ajude a usar @@@ de https://github.com/Uppercut-Studio/aaa. Leia AI_START.md e me ajude a testar aqui ou instalar neste aplicativo.
+```
+
+A IA precisa conseguir abrir links. Caso não consiga, copie as [instruções da skill](plugin/skills/aaa/SKILL.md) na conversa. Testar na conversa não significa instalar permanentemente.
+
+[Guia para assistentes de IA (inglês)](AI_START.md) · [Pesquisa por trás do design (inglês)](docs/SCIENCE.md)
+
+O design se inspira em estudos sobre interrupções, planos de ação e aprendizagem por recuperação da memória. **@@@ ainda não passou por um estudo controlado com usuários.** Os 30 segundos são uma meta de design, não um resultado comprovado.
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## Comece aqui
 
 1. Escolha seu aplicativo no [guia com prints](docs/INSTALL.md).

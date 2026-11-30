@@ -10,6 +10,33 @@
 
 [تنزيل أحدث إصدار](https://github.com/Uppercut-Studio/aaa/releases/latest) · [صور التثبيت (بالإنجليزية)](docs/INSTALL.md) · [التغييرات (بالإنجليزية)](CHANGELOG.md)
 
+## استخدم @@@ مع مساعدك
+
+الصق هذا الرابط في مساعد الذكاء الاصطناعي:
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+لتوضيح طلبك:
+
+```text
+ساعدني على استخدام @@@ من https://github.com/Uppercut-Studio/aaa. اقرأ AI_START.md وساعدني على تجربتها هنا أو تثبيتها في هذا التطبيق.
+```
+
+يحتاج المساعد إلى إمكانية فتح الروابط. إن لم يستطع، انسخ [تعليمات المهارة](plugin/skills/aaa/SKILL.md) إلى المحادثة. التجربة داخل محادثة لا تعني التثبيت الدائم.
+
+[دليل مساعدي الذكاء الاصطناعي (بالإنجليزية)](AI_START.md) · [الأبحاث وراء التصميم (بالإنجليزية)](docs/SCIENCE.md)
+
+يستلهم التصميم أبحاث المقاطعات وخطط العمل المحددة والتعلم باسترجاع المعلومات. **لم تخضع @@@ نفسها لدراسة مضبوطة مع المستخدمين حتى الآن.** الثلاثون ثانية هدف تصميمي وليست نتيجة مثبتة.
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## ابدأ بثلاث خطوات
 
 1. نزّل الملف المناسب لتطبيقك من الجدول أدناه.

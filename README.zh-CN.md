@@ -8,6 +8,33 @@
 
 [下载最新版本](https://github.com/Uppercut-Studio/aaa/releases/latest) · [安装截图（英文）](docs/INSTALL.md) · [版本更新（英文）](CHANGELOG.md)
 
+## 把 @@@ 带给你的 AI
+
+将此链接粘贴到助手中：
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+也可以明确说明你的需求：
+
+```text
+请帮我使用 https://github.com/Uppercut-Studio/aaa 中的 @@@。阅读 AI_START.md，帮助我在当前对话中试用，或在这个应用中安装。
+```
+
+助手需要能够打开链接。如果不能，请将[技能指令](plugin/skills/aaa/SKILL.md)复制到对话中。在对话中试用不等于永久安装。
+
+[AI 助手入门指南（英文）](AI_START.md) · [设计依据与研究（英文）](docs/SCIENCE.md)
+
+设计借鉴了有关任务中断、具体行动计划和提取练习的研究。**@@@ 本身尚未经过用户对照研究。** 30 秒是设计目标，不是已证实的效果。
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## 三步开始
 
 1. 根据下表下载对应文件。

@@ -8,6 +8,33 @@ Una pequeña skill multilingüe de **Uppercut Studio** para volver a una tarea i
 
 [Descargar la última versión](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Instalación con capturas (inglés)](docs/INSTALL.md) · [Novedades (inglés)](CHANGELOG.md)
 
+## Lleva @@@ a tu IA
+
+Pega este enlace en tu asistente:
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+Para aclarar tu intención:
+
+```text
+Ayúdame a usar @@@ de https://github.com/Uppercut-Studio/aaa. Lee AI_START.md y ayúdame a probarla aquí o instalarla en esta aplicación.
+```
+
+El asistente necesita poder abrir enlaces. Si no puede, copia las [instrucciones](plugin/skills/aaa/SKILL.md) en la conversación. Probarla en un chat no equivale a instalarla permanentemente.
+
+[Guía para asistentes de IA (inglés)](AI_START.md) · [Investigación detrás del diseño (inglés)](docs/SCIENCE.md)
+
+El diseño se inspira en estudios sobre interrupciones, planes de acción y aprendizaje mediante recuperación de conocimientos. **@@@ todavía no se ha evaluado en un estudio controlado con usuarios.** Los 30 segundos son un objetivo de diseño, no un resultado demostrado.
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## Empieza en tres pasos
 
 1. Descarga el archivo correspondiente a tu aplicación.

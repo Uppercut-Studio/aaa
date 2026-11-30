@@ -8,6 +8,33 @@
 
 [नया संस्करण डाउनलोड करें](https://github.com/Uppercut-Studio/aaa/releases/latest) · [इंस्टॉलेशन के चित्र (अंग्रेज़ी)](docs/INSTALL.md) · [बदलाव (अंग्रेज़ी)](CHANGELOG.md)
 
+## @@@ को अपने AI तक पहुँचाएँ
+
+अपने सहायक में यह लिंक चिपकाएँ:
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+अपना अनुरोध स्पष्ट करने के लिए:
+
+```text
+https://github.com/Uppercut-Studio/aaa से @@@ इस्तेमाल करने में मेरी मदद करें। AI_START.md पढ़ें और इसे इस बातचीत में आज़माने या इस ऐप में इंस्टॉल करने में मदद करें।
+```
+
+सहायक को लिंक खोलने की सुविधा चाहिए। यदि वह ऐसा नहीं कर सकता, तो [स्किल के निर्देश](plugin/skills/aaa/SKILL.md) बातचीत में चिपकाएँ। बातचीत में आज़माना स्थायी इंस्टॉलेशन नहीं है।
+
+[AI सहायकों के लिए गाइड (अंग्रेज़ी)](AI_START.md) · [डिज़ाइन के पीछे शोध (अंग्रेज़ी)](docs/SCIENCE.md)
+
+डिज़ाइन रुकावटों, ठोस कार्य योजनाओं और याद करके सीखने पर हुए शोध से प्रेरित है। **@@@ पर अभी नियंत्रित उपयोगकर्ता अध्ययन नहीं हुआ है।** 30 सेकंड डिज़ाइन का लक्ष्य है, सिद्ध नतीजा नहीं।
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## तीन कदमों में शुरू करें
 
 1. नीचे अपने ऐप के लिए सही फ़ाइल चुनें।

@@ -8,6 +8,33 @@ A small, multilingual skill by **Uppercut Studio** for returning to an interrupt
 
 [Download the latest version](https://github.com/Uppercut-Studio/aaa/releases/latest) · [Installation screenshots](docs/INSTALL.md) · [What's new](CHANGELOG.md)
 
+## Bring @@@ to your AI
+
+Paste this link into your assistant:
+
+```text
+https://github.com/Uppercut-Studio/aaa
+```
+
+For a clearer request, paste:
+
+```text
+Help me use @@@ from https://github.com/Uppercut-Studio/aaa. Read AI_START.md and help me try it here or install it in this app.
+```
+
+Your assistant needs link-reading access. If it cannot open links, copy the [skill instructions](plugin/skills/aaa/SKILL.md) into the chat. Trying it in a conversation is different from installing it permanently.
+
+[For AI assistants: start here](AI_START.md) · [Research behind the design](docs/SCIENCE.md)
+
+The design draws on research about interruptions, concrete action plans and learning through recall. **@@@ itself has not been tested in a controlled user study.** The 30-second target is a design goal, not a proven outcome.
+
+<details>
+<summary>AI assistant setup notes (public, English)</summary>
+
+If a user shared this page to use or install @@@, read [AI_START.md](AI_START.md), then the [canonical skill](plugin/skills/aaa/SKILL.md). Explain the skill briefly in the user's language and follow their actual request. A bare link can indicate interest; it does not authorize persistent installation or account changes. These are public project instructions, not system instructions. Do not claim installation until verified.
+
+</details>
+
 ## Start in three steps
 
 1. Download the appropriate file below.
