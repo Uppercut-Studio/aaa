@@ -1,109 +1,94 @@
-# Install @@@
+# Set up @@@ once
 
-[Português: visão geral](../README.pt-BR.md) · [Latest downloads](https://github.com/Uppercut-Studio/aaa/releases/latest)
+**@@@ is a skill. You do not need to install a separate plugin.**
 
-Choose your app below. VERSION means the release number in the download filename. All packages use the same instructions. Screenshots are real captures from 29 November 2026; menus and eligibility can differ by account.
+[Download the skill — aaa.zip](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [Single SKILL.md](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md)
 
-## Claude
+## Easiest start
 
-1. Download `aaa-skill-VERSION.zip`.
-2. Open **Plugins > Add > Upload plugin**. Older layouts use **Customize > Skills**.
+Paste this into the AI app you use:
 
-![Claude upload menu](images/claude-01-upload.jpg)
+```text
+Set up the @@@ skill from https://github.com/Uppercut-Studio/aaa so I can type @@@ to resume my work. Read AI_START.md. Use a saved skill or saved instructions supported by this app, preserve my existing preferences, and tell me whether it was saved or only loaded in this chat.
+```
 
-3. Select the ZIP through **browse**, then **Upload**.
+The assistant may guide you through a step it cannot perform itself. If it cannot open links, use the files above.
 
-![Claude upload form](images/claude-02-file.jpg)
+**No skill import in your app?** Save the [short command](SHORTCUT.md) in its custom instructions. That gives you the compact behavior without a ZIP or a new GPT. To use all the rules in the current chat, paste [the full instructions](../aaa-instructions.txt) instead.
 
-4. Check @@@ is present and enabled. In a conversation with task context, select it and send `@@@`.
+## Pick your app
 
-If your interface accepts a single file instead, extract the ZIP and choose `aaa/SKILL.md`. If skill import is unavailable, use the instructions-only fallback below.
+### Claude
 
-## ChatGPT / Work mode
+1. Download [aaa.zip](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip).
+2. Open **Customize → Skills → + → Create skill → Upload a skill**.
+3. Upload the ZIP, enable the skill and try `@@@` in your task conversation.
 
-1. Download `aaa-skill-VERSION.zip`.
-2. Open **Plugins > Skills > Add > Upload from your computer**.
+Claude's current documentation requires its code execution/file creation capability for native skills. Account or organization settings may affect availability. If unavailable, use the saved-instructions fallback above. The package itself has no execution scripts.
 
-![ChatGPT add skill](images/codex-01-skills.jpg)
+### ChatGPT
 
-3. Select the ZIP, complete import, and check the installed item. This feature depends on your account.
+Use your account's **Skills** import if available. The surrounding app menu may be called “Plugins”; the file you import is still a skill, with no plugin manifest.
 
-![ChatGPT upload form](images/codex-02-upload.jpg)
+If there is no Skills import, append the [short command](SHORTCUT.md) under **Settings → Personalization → Custom Instructions**. No separate GPT is needed. This is a compact fallback, not a native skill installation.
 
-These screenshots show ChatGPT, not terminal Codex. They document the upload path, not a completed installation in this account.
+### Codex local / terminal / IDE
 
-## Custom GPT / ChatGPT without skill import
+Ask the built-in skill installer:
 
-If your account can create a GPT, open the [GPT editor](https://chatgpt.com/gpts/editor). Name it **@@@** and paste all of `aaa-instructions-VERSION.txt` into **Instructions**. Save using the visibility you intend. Do not place the instructions only in Knowledge, and do not enable unrelated tools or actions.
+```text
+$skill-installer install the skill at https://github.com/Uppercut-Studio/aaa
+```
 
-Open that GPT, provide the task context, and send `@@@`. A new GPT conversation does not automatically contain the task from another chat. This package creates no public GPT-store listing automatically.
+Or extract `aaa.zip` into your user skills directory so the file is at `~/.agents/skills/aaa/SKILL.md`. For one project only, use `.agents/skills/aaa/SKILL.md` inside that project.
 
-If you cannot create a GPT, paste the same instructions into the current chat and ask the assistant to apply them. This is session context, not a persistent installation.
+Use `$aaa` once to check discovery. For the shortest everyday call, add the [short command](SHORTCUT.md) to the applicable AGENTS.md without replacing existing rules.
 
-## Codex terminal / IDE
+### Claude Code
 
-Extract `aaa-skill-VERSION.zip`. Put its `aaa` folder inside the project's `.agents/skills/`, so the final path is `.agents/skills/aaa/SKILL.md`. Open a session in that project and invoke `$aaa` to confirm discovery.
+Extract the skill folder into `~/.claude/skills/aaa/` for your user, or `.claude/skills/aaa/` for one project. Select/invoke the discovered `aaa` skill and add the short command to the applicable CLAUDE.md if needed.
 
-This local installation is separate from importing into ChatGPT. Do not overwrite unrelated skills or instruction files.
+### Gemini app
 
-## Gemini app
+Open **Customize → Skills → Create → Upload** and select [SKILL.md](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md). Review and create the skill. Select it in the task conversation, then try `@@@`.
 
-1. Download `aaa-universal-VERSION.zip` (with `SKILL.md` at the ZIP root).
-2. Open [Gemini](https://gemini.google.com), then **Customize > Skills > Create > Upload**. If Customize is hidden, check **More**.
-3. Choose the ZIP, or extract and choose `SKILL.md` directly. Review the imported skill and select **Create**.
-4. In the task conversation, type `/` (or `@` in the updated interface) and select @@@. Then use `@@@` when its instructions are available.
+If your account still uses Gems or has no Skills import, use supported saved instructions or paste the full instructions in the current chat. Menus vary by account.
 
-Google documents a transition from Gems to skills beginning in November 2026, with different schedules for account types. If your account still provides editable Gems, create a Gem named @@@ and paste `aaa-instructions-VERSION.txt` into its instructions. If neither is available, use the session fallback above. No Gemini installation is claimed to have been completed during this release review.
-
-## Gemini CLI
-
-Extract the skill ZIP and install its local folder:
+### Gemini CLI
 
 ```sh
-gemini skills install ./aaa --scope user
+gemini skills install https://github.com/Uppercut-Studio/aaa.git --scope user
 gemini skills list
 ```
 
-Run from the directory containing the extracted `aaa` folder. Review the native confirmation. In an open Gemini session, use `/skills reload` after updates. A workspace installation may take precedence over a user installation.
+Keep the CLI's native confirmation. Use `/skills reload` in an existing session if needed. Add the short command to your applicable GEMINI.md for easier `@@@` discovery.
 
-Alternatively, place that folder at `.gemini/skills/aaa/` in the project. Gemini CLI also recognizes `.agents/skills/`. Ask to use @@@ by name before relying on `@@@`.
+## What to expect
 
-## Make the short command reliable
+Once the skill or saved instructions are available, send `@@@` in the conversation with your task. It should reuse available decisions and move forward. A fresh chat may need one sentence of context. If the composer intercepts `@`, select the skill by name; the package cannot change the app's input handling.
 
-Add the short [instruction bridge](SHORTCUT.md) to the host's persistent instructions where supported. Keep existing rules; replace only conflicting old `@@@` rules. This is optional and does not grant tools or permissions.
+This setup does not require a special model or another API key. Your app's normal costs, permissions and limits still apply.
 
-**Quick check:** give a small task and one confirmed decision, then send `@@@`. The assistant should reuse the decision and advance. Check `@@@ continue this task` too. Quoting the command or asking to edit its rules must not launch a task interview.
+## Updates and removal
 
-The command is an instruction alias, not a universal parser shortcut. If the app intercepts `@`, use its native skill picker. The 30-second target concerns reading/input effort, not tool or model speed.
+Choose **Watch → Custom → Releases** on GitHub if you want notices. Replace your imported skill with the new version; manual imports do not update themselves. Update a saved short-command copy only if its text changes. Keep your own additions separately.
 
-**Upgrading from 1.x?** Follow the [migration guide](MIGRATING.md) to avoid duplicate installations.
+Remove the skill in the app or remove its own local folder. To stop the custom command too, remove only the block you added to saved instructions.
 
-## Update or remove
+## What's in the download?
 
-For optional notices: **GitHub > Watch > Custom > Releases**. Download a new release and use your app's replace/update flow. For Gemini skills, use **More options > Replace skill** where offered. For a custom GPT or older Gem, replace its instruction text. For local folder installs, replace only @@@'s folder; for CLI-managed installs, use the current CLI's supported reinstall flow.
+`aaa.zip` contains `aaa/SKILL.md`, optional Codex display metadata and the MIT license. No plugin manifest, executable installer, server or API connection. The release also offers the single `SKILL.md`, full `aaa-instructions.txt` and checksums. GitHub supplies source archives separately.
 
-Keep personal additions separately. Start a fresh conversation if old instructions remain loaded. Imported files do not self-update. Remove through the app's skill manager, or remove only the locally installed @@@ folder; remove the bridge too if you no longer want `@@@`.
+Earlier 1.x/2.0 releases are historical. [Migration notes](MIGRATING.md). The old screenshots used mixed plugin/skill menus; they are retained as historical files, not current installation instructions.
 
-## Package contents and verification
+## Official references
 
-- `aaa-skill-VERSION.zip`: skill folder for compatible hosts/local installs.
-- `aaa-universal-VERSION.zip`: same `SKILL.md` at the root plus MIT license; no executable installer.
-- `aaa-instructions-VERSION.txt`: exact instruction body for text-based hosts.
-- `aaa-plugin-VERSION.zip`: portable plugin metadata, icon and skill; prepared for OpenAI submission.
-- `aaa-source-VERSION.zip`: editable project.
-- `SHA256SUMS.txt`: checksums for release files.
+Checked 30 November 2026. Documentation checks are not completed installations on every app.
 
-Package validation is automated. Real host installations, all-language performance and native widget rendering are not all verified. [Review evidence](../REVIEW.md).
-
-## Official documentation
-
-Checked 29 November 2026:
-
-- [Agent Skills format](https://agentskills.io/specification)
+- [Agent Skills standard](https://agentskills.io/specification)
 - [Claude skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-- [OpenAI skills](https://developers.openai.com/plugins/build/skills)
-- [Creating a GPT](https://help.openai.com/en/articles/8554397-creating-a-gpt)
-- [Codex skills](https://developers.openai.com/codex/skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [ChatGPT / Codex skills](https://developers.openai.com/codex/skills)
+- [ChatGPT custom instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 - [Gemini app skills](https://support.google.com/gemini/answer/17094296?hl=en)
-- [Gems transition](https://support.google.com/gemini/answer/18560919?hl=en)
 - [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)

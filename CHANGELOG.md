@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 - 2026-11-30
+
+- Standalone Agent Skill: canonical SKILL.md now lives at the repository root. Removed the plugin wrapper and plugin-specific manifest from the current source.
+- One primary download: aaa.zip. Single SKILL.md and plain instructions remain available; no plugin or universal ZIP selection.
+- Added a compact SHORTCUT.txt (under 1,500 characters) for supported saved instructions. It invokes the full skill when available and offers essential resumption behavior otherwise.
+- Setup guidance prefers native skills, then saved instructions, then a clearly labeled chat-only fallback. No separate GPT or plugin is required.
+- Corrected Claude setup to its documented Skills upload flow, added direct Gemini CLI repository install, and retained app-specific scope limits.
+- Clarified command activation, model independence and the internal reading/input target. Guidance uses a light, adult tone.
+- Existing imports require manual update; old releases are preserved. No all-host installation or universal trigger guarantee is claimed.
+
 ## Documentation update — 2026-11-30
 
 - Rewrote all six landing guides around one example and one copyable chat-trial request, using lighter everyday language.

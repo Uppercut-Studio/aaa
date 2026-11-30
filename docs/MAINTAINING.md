@@ -1,18 +1,16 @@
 # Maintain @@@
 
-Public name: **@@@**. Repository and technical ID: `aaa`. Version 2.0.0 renamed the former package; preserve its history and document migrations.
+The canonical skill is [SKILL.md](../SKILL.md) at the repository root. Technical name: aaa. Display name and command: @@@.
 
-1. Edit the canonical `plugin/skills/aaa/SKILL.md`.
-2. Update all six README editions together: English, Chinese, Hindi, Spanish, Arabic and Brazilian Portuguese.
-3. Bump `plugin/plugin.json` and add that version to CHANGELOG.md.
-4. Run `python scripts/build_release.py` and relevant behavior checks.
-5. Save the reviewed changes to main, then select **Actions > Publish release > Run workflow**.
-6. Verify success and all release files before announcing.
+1. Edit SKILL.md; keep the short fallback in SHORTCUT.txt aligned with its essential rules.
+2. Update the six landing guides if setup or public behavior changes.
+3. Bump VERSION and add release notes to CHANGELOG.md.
+4. Run `python scripts/build_release.py`. It validates the package, regenerates the full TXT and builds deterministic files in dist/.
+5. Save the reviewed source to main, including the generated aaa-instructions.txt.
+6. Run **Actions → Publish release → Run workflow**. Verify the new release assets before announcing it.
 
-The workflow publishes the exact selected commit. Existing releases are not overwritten. Use patch versions for corrections, minor versions for compatible additions, major versions for incompatible behavior. Keep earlier versions available for rollback.
+The skill ZIP contains only SKILL.md, agents/openai.yaml and LICENSE inside aaa/. It has no plugin manifest. The release offers one ZIP, one standalone SKILL.md, the identical plain instruction body and SHA256SUMS.txt. Source archives are provided by GitHub.
 
-The plain TXT export must remain the exact canonical instruction body and fit the project's 8000-character budget. The universal ZIP places SKILL.md at its root; the skill ZIP contains a named folder. All exports are UTF-8.
+Existing releases must not be overwritten. Manual imports and saved text do not update themselves. Users can choose Watch → Custom → Releases for notifications.
 
-OpenAI directory submission and updates require their own publisher verification and review. GitHub releases do not update the directory or users' imported copies automatically. Users can opt into **Watch > Custom > Releases**.
-
-See [language scope](LANGUAGES.md), [release evidence](../REVIEW.md) and [license](../LICENSE).
+If Actions cannot run, publish the same verified dist files manually, targeting the exact reviewed commit. Never call a local build a published release. Keep previous versions for rollback. Source path changes are documented in [MIGRATING.md](MIGRATING.md).

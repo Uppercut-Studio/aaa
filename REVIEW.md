@@ -1,4 +1,13 @@
-# Release reviews
+# Current review — 2.1.0
+
+The standalone skill package replaces the former plugin wrapper. Structural checks cover the root SKILL.md frontmatter, stable aaa ID, full-text export equality, shortcut size, deterministic archive membership and CRCs, and checksums. Live installation on every listed host is not claimed.
+
+The setup guide was checked against official Claude, OpenAI, Google and Agent Skills documentation on 30 November 2026. The short saved-instructions block is a compact fallback; it does not become a native installed skill merely because it was pasted.
+
+The [100-profile copy review](docs/COPY_REVIEW.md) is synthetic editorial work, not 100 human tests. Model speed, perfect trigger reliability and permanent/cross-app memory are not promised.
+
+## Earlier review record (historical packaging)
+
 
 ## 2.0.0 - 2026-11-29
 

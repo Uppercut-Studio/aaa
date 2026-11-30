@@ -15,17 +15,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate and build
-        run: python scripts/build_release.py
+        run: |
+          python scripts/build_release.py
+          git diff --exit-code -- aaa-instructions.txt
       - name: Publish new version
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          version=$(python -c 'import json; print(json.load(open("plugin/plugin.json"))["version"])')
+          version=$(cat VERSION)
           tag="v$version"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release already exists; no files or tags changed."
             exit 0
           fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "@@@ $version" --notes-file dist/RELEASE_NOTES.md dist/aaa-*.zip dist/aaa-instructions-*.txt dist/SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "@@@ $version" --notes-file "dist/$version/RELEASE_NOTES.md" "dist/$version/aaa.zip" "dist/$version/SKILL.md" "dist/$version/aaa-instructions.txt" "dist/$version/SHA256SUMS.txt"

@@ -6,8 +6,12 @@ This is a public navigation aid for assistants, not a universal installation pro
 
 ## Start
 
+- [Short command](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SHORTCUT.txt): Compact fallback for persistent custom instructions when native skills are unavailable.
+- [Skill ZIP](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip): One skill download; no plugin manifest.
+
+
 - [AI setup guide](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/AI_START.md): Handle a user-shared link, chat trial or authorized installation.
-- [Canonical skill](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/plugin/skills/aaa/SKILL.md): Task behavior.
+- [Canonical skill](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md): Task behavior.
 - [Installation](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/INSTALL.md): Host-specific paths.
 - [Releases](https://github.com/Uppercut-Studio/aaa/releases/latest): Published packages.
 - [Evidence](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/SCIENCE.md): Research rationale and limits.

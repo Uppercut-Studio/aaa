@@ -2,6 +2,10 @@
 
 # @@@
 
+**Una skill para la IA que ya usas. Configúrala una vez; después, escribe `@@@`.**
+
+[Configurar @@@](docs/INSTALL.md) · [Descargar la skill](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [Sin importación de skills: guarda el comando corto](docs/SHORTCUT.md)
+
 **¿Perdiste el hilo? Retómalo.**
 
 @@@ es un pequeño conjunto de instrucciones para el asistente de IA que ya usas. Te ayuda a recordar dónde paraste, conservar tus decisiones y dar el siguiente paso.
@@ -26,7 +30,7 @@ Pega esto en el chat de tu proyecto:
 Usa @@@ de https://github.com/Uppercut-Studio/aaa en esta conversación. Lee AI_START.md y las instrucciones de la skill, y ayúdame a retomar mi tarea actual.
 ```
 
-Tu asistente necesita abrir enlaces. Si no puede, pega las [instrucciones](plugin/skills/aaa/SKILL.md) en el chat. Esto permite probarlo en esa conversación; no lo instala para todos los chats futuros.
+Tu asistente necesita abrir enlaces. Si no puede, pega las [instrucciones](SKILL.md) en el chat. Esto permite probarlo en esa conversación; no lo instala para todos los chats futuros.
 
 Una vez cargado, envía `@@@` cuando pierdas el hilo. Usa el contexto al que el asistente tenga acceso. En un chat nuevo, añade una frase sobre tu tarea.
 

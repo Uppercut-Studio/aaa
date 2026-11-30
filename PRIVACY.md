@@ -1,6 +1,6 @@
 # @@@ privacy notice
 
-Version 2.0.0 · 29 November 2026 · Publisher: Uppercut Studio
+Version 2.1.0 · 30 November 2026 · Publisher: Uppercut Studio
 
 @@@ is a package of instructions. It includes no remote server, executable tool, analytics, telemetry, advertising, account connection, or payment integration.
 

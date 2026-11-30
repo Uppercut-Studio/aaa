@@ -2,6 +2,10 @@
 
 # @@@
 
+**A skill for your existing AI. Set it up once, then type `@@@`.**
+
+[Set up @@@](docs/INSTALL.md) · [Download the skill](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [No skill import? Save the short command](docs/SHORTCUT.md)
+
 **Lost the thread? Pick it back up.**
 
 @@@ is a small set of instructions for the AI assistant you already use. It helps you remember where you stopped, keep what you decided, and take the next step.
@@ -26,7 +30,7 @@ Paste this into the conversation where you've been working:
 Use @@@ from https://github.com/Uppercut-Studio/aaa in this chat. Read AI_START.md and the skill instructions, then help me pick up my current task.
 ```
 
-Your assistant needs to open links. If it cannot, copy the [instructions](plugin/skills/aaa/SKILL.md) into the chat instead. This tries @@@ in that conversation; it does not install it for every future chat.
+Your assistant needs to open links. If it cannot, copy the [instructions](SKILL.md) into the chat instead. This tries @@@ in that conversation; it does not install it for every future chat.
 
 Once loaded, send `@@@` whenever you lose the thread. It uses context the assistant can actually access. In a new chat, add a short note about your task.
 
