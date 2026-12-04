@@ -9,7 +9,7 @@
 Paste this into the AI app you use:
 
 ```text
-Set up the @@@ skill from https://github.com/Uppercut-Studio/aaa so I can type @@@ to resume my work. Read AI_START.md. Use a saved skill or saved instructions supported by this app, preserve my existing preferences, and tell me whether it was saved or only loaded in this chat.
+Install the @@@ skill from https://github.com/Uppercut-Studio/aaa so I can type @@@ to resume my work. Follow AI_START.md, preserve my existing instructions, and verify where it is saved. If you cannot install it here, give me the shortest supported setup step and say what still needs to be done.
 ```
 
 The assistant may guide you through a step it cannot perform itself. If it cannot open links, use the files above.

@@ -4,6 +4,16 @@
 
 **Uma skill para a IA que você já usa. Configure uma vez; depois, digite `@@@`.**
 
+## Instale com um pedido
+
+Copie e cole na sua IA:
+
+```text
+Instale a skill @@@ de https://github.com/Uppercut-Studio/aaa para eu digitar @@@ quando quiser retomar meu trabalho. Siga AI_START.md, preserve minhas instruções atuais e confira onde ficou salva. Se não puder instalar aqui, me dê o caminho mais curto disponível e diga o que falta fazer.
+```
+
+Um pedido inicia a configuração; alguns apps ainda exigem salvar ou enviar um arquivo manualmente. A IA deve confirmar se instalou a skill completa, salvou a alternativa curta ou só carregou nesta conversa.
+
 [Configurar @@@](docs/INSTALL.md) · [Baixar a skill](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [Sem importação de skills? Salve o comando curto](docs/SHORTCUT.md)
 
 **Perdeu o fio? Bora retomar.**

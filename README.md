@@ -4,6 +4,16 @@
 
 **A skill for your existing AI. Set it up once, then type `@@@`.**
 
+## Install with one request
+
+Copy this into your AI chat:
+
+```text
+Install the @@@ skill from https://github.com/Uppercut-Studio/aaa so I can type @@@ to resume my work. Follow AI_START.md, preserve my existing instructions, and verify where it is saved. If you cannot install it here, give me the shortest supported setup step and say what still needs to be done.
+```
+
+One request starts setup; some apps still require a manual save or upload. The AI should confirm whether it installed the full skill, saved the short fallback, or only loaded it in this chat.
+
 [Set up @@@](docs/INSTALL.md) · [Download the skill](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [No skill import? Save the short command](docs/SHORTCUT.md)
 
 **Lost the thread? Pick it back up.**

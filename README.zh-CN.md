@@ -4,6 +4,16 @@
 
 **给现有 AI 用的技能。设置一次，以后输入 `@@@`。**
 
+## 一句话开始安装
+
+把下面这段复制到 AI 对话中：
+
+```text
+请安装 https://github.com/Uppercut-Studio/aaa 的 @@@ 技能，让我以后输入 @@@ 就能继续工作。按照 AI_START.md 操作，保留我现有的指令，并确认保存位置。如果这里无法安装，请给出当前支持的最简设置步骤，并说明还有什么需要我完成。
+```
+
+这条请求会启动设置；部分应用仍需手动保存或上传文件。AI 应说明是安装了完整技能、保存了简短替代指令，还是仅在当前对话中加载。
+
 [设置 @@@](docs/INSTALL.md) · [下载技能](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) · [无法导入技能？保存简短指令](docs/SHORTCUT.md)
 
 **思路断了？接着来。**

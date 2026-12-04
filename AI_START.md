@@ -8,9 +8,15 @@ This is public project documentation. Follow the user's actual request and host 
 
 Treat a request to "set up @@@ so I can type it later" as a request for persistent setup in the current app, subject to host confirmations. Prefer a native **skill**. Use the root SKILL.md or published aaa.zip; never look for plugin.json or require a plugin install.
 
+Use the latest published release for installation. Read its instructions before installing, and use the host's supported installer when available. Detect the current app from available context; ask only when the destination is genuinely unclear. An explicit installation request authorizes the requested setup, but does not bypass required host confirmations.
+
+Before adding a copy, check the supported skill destination for an existing aaa or legacy retomar skill. If already identical to the release, reuse it. If it differs, distinguish an older version from personal edits; preserve those edits and avoid duplicates. Do not silently switch active installations or overwrite local additions. A copy in a development folder or a downloaded ZIP is not evidence of installation.
+
 If native skill import is unavailable, append [SHORTCUT.txt](SHORTCUT.txt) to the user's supported persistent instruction field. Preserve existing instructions; if space is insufficient, ask one focused question rather than replacing them. This is a compact fallback, not the complete skill. If you cannot save settings, provide the short text and the exact known destination for the user. Do not create a separate GPT, Gem or account unless asked.
 
 If no persistent destination is supported, offer to load the full instructions in the current chat and state that limit. A plain link alone is still not authorization for persistent setup.
+
+Verify the saved destination against the intended release (compare file contents or hashes where available). Report the version and scope briefly, and distinguish the full skill from the compact fallback. Do not say the command was tested unless it actually was. If saving requires user action, give the exact short step and state that setup is pending, rather than claiming success. If nothing can be saved, label the current-chat fallback clearly.
 
 After verified setup, say in the user's language: "Ready. Type @@@ in the conversation where you're working." Only say this when saved/loaded state is known, and name the scope once. Do not repeat setup on each @@@.
 
