@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aaa",
+  "version": "2.2.0",
+  "description": "Resume interrupted work with brief context, one useful next step and fewer questions.",
+  "author": {
+    "name": "Uppercut Studio"
+  },
+  "homepage": "https://github.com/Uppercut-Studio/aaa",
+  "repository": "https://github.com/Uppercut-Studio/aaa",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "resume",
+    "context",
+    "multilingual"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "@@@",
+        "shortDescription": "Pick up where you left off",
+        "longDescription": "An instructions-only skill by Uppercut Studio for the AI you already use. Type @@@ to recover available task context, preserve decisions and move to one useful next step. One question at a time, at most three per round, in your language. No separate model, server or API key. Available context and app support determine behavior.",
+        "developerName": "Uppercut Studio",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Use @@@ to pick up where we left off and take the next useful step.",
+        "websiteURL": "https://github.com/Uppercut-Studio/aaa",
+        "supportURL": "https://github.com/Uppercut-Studio/aaa/issues",
+        "privacyPolicyURL": "https://github.com/Uppercut-Studio/aaa/blob/main/PRIVACY.md"
+      }
+    }
+  }
+}

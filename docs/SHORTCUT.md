@@ -1,29 +1,19 @@
-# Type @@@ when you need to resume
+# Type @@@ to resume
 
-Save the [short command](../SHORTCUT.txt) in your assistant's persistent instructions once. After that, use `@@@` in chats where those instructions apply.
+Install @@@ once using the [setup guide](INSTALL.md). Use it in the conversation that contains your task. The package asks the assistant to respond to @@@; it does not register a system-wide keyboard shortcut.
 
-This calls the full skill when installed and provides a compact fallback when it is not. The fallback covers the essentials; it is not the complete skill.
+If @ opens a picker, select **@@@ by Uppercut Studio**. In Codex, the native skill can also be requested with `$aaa`. Explicit invocation varies by host.
 
-## Copy once
+## Compact fallback
 
-Open [SHORTCUT.txt](../SHORTCUT.txt), copy its text, and **append** it to your existing instructions. Keep your other preferences.
+If no native skill/plugin destination is supported, append [SHORTCUT.txt](../SHORTCUT.txt) to supported saved instructions. Preserve existing rules and field limits. It invokes the full skill when available and provides essential resumption behavior otherwise.
 
-| App | Where to save |
-| --- | --- |
-| ChatGPT | Settings → Personalization → Custom Instructions |
-| Claude | Your account's personal instructions/preferences |
-| Codex local | Your applicable AGENTS.md; for user-wide setup, the active Codex home instructions |
-| Claude Code | Your applicable CLAUDE.md |
-| Gemini CLI | Your applicable GEMINI.md |
-| Gemini app | Use its saved skill; if your account offers personal instructions, add the command there |
-| Other assistants | A supported persistent instruction field, otherwise the current chat |
+For local Codex, use the applicable AGENTS.md; for Claude Code, CLAUDE.md; for Gemini CLI, GEMINI.md. Respect host precedence and project scope. In ChatGPT, use Custom Instructions if available. Do not overwrite unrelated text.
 
-The block is under 1,500 characters, but it must share the field's space with your other instructions. Never replace existing instructions just to make it fit. Project or app rules may take priority.
+## Conflicts and updates
 
-## Check once
+@@@ is this project's preferred invocation, not a reserved global name. If another active instruction uses it, select the intended skill/plugin explicitly. Do not disable the other package automatically.
 
-In a conversation with a task, send `@@@`. It should give a short reminder and advance or ask one useful question. If `@` opens a picker, select the skill by name instead. Codex's explicit skill call is `$aaa`.
+Imported copies need updates. Ask the assistant to update the existing Uppercut Studio package and verify the version. [Download version](../downloads/manifest.json) · [Changes](../CHANGELOG.md).
 
-Saved instructions are per app/account. They cannot make the app load missing context, register a global keyboard shortcut, or guarantee that every model follows them every time.
-
-[Installation](INSTALL.md) · [OpenAI custom instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) · [Codex instructions](https://developers.openai.com/codex/guides/agents-md) · [Claude personalization](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
+Try @@@ after selection with a small, harmless task. An unavailable or failed trigger is not evidence that the whole package was installed incorrectly; check the saved item and host's selection behavior.

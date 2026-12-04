@@ -1,83 +1,105 @@
-"""Validate and build the standalone @@@ skill. Python standard library only."""
+"""Build both @@@ entry points from one source; Python standard library only."""
 from pathlib import Path
 import hashlib
+import json
 import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ("SKILL.md", "agents/openai.yaml", "LICENSE")
-STAMP = (2026, 11, 30, 0, 0, 0)
+STAMP = (2026, 12, 4, 0, 0, 0)
+GUIDES = ("README.md", "README.pt-BR.md", "README.es.md", "README.zh-CN.md", "README.hi.md", "README.ar.md")
+CORE = ("SKILL.md", "agents/openai.yaml", "LICENSE")
 
-
-def require(condition, message):
-    if not condition:
+def require(ok, message):
+    if not ok:
         raise ValueError(message)
 
+def write(relative, data):
+    path = ROOT / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+def make_zip(path, entries):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name, data in sorted(entries.items()):
+            info = zipfile.ZipInfo("aaa/" + name, STAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, data)
+    with zipfile.ZipFile(path) as z:
+        require(z.testzip() is None, "Bad ZIP CRC")
+        require(set(z.namelist()) == {"aaa/" + n for n in entries}, "Wrong ZIP inventory")
+        for name, data in entries.items():
+            require(z.read("aaa/" + name) == data, "ZIP content differs: " + name)
 
 def main():
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     require(re.fullmatch(r"\d+\.\d+\.\d+", version), "Invalid VERSION")
-    for name in PACKAGE:
-        path = ROOT / name
-        require(path.is_file() and not path.is_symlink(), "Missing or unsafe " + name)
-        require(path.resolve().is_relative_to(ROOT.resolve()), "Escaping path")
-    require(not (ROOT / "plugin").exists(), "Legacy plugin wrapper must not be packaged")
-    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    require(skill.startswith("---\nname: aaa\ndescription: "), "Invalid skill frontmatter")
+    manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+    require(manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "Wrong plugin schema")
+    require(manifest["name"] == "aaa" and manifest["version"] == version, "Plugin identity/version mismatch")
+    require(not any(k in manifest for k in ("apps", "mcpServers", "skills", "interface")), "Nonportable manifest")
+    interface = manifest["extensions"]["com.openai"]["interface"]
+    require(interface["displayName"] == "@@@" and interface["category"] == "Productivity", "Invalid presentation")
+    require(0 < len(interface["shortDescription"]) <= 30, "Subtitle exceeds 30 characters")
+    require(isinstance(interface["capabilities"], list), "Capabilities must be an array")
+    core = {}
+    for name in CORE:
+        p = ROOT / name
+        require(p.is_file() and not p.is_symlink(), "Missing/unsafe source: " + name)
+        core[name] = p.read_bytes()
+    skill = core["SKILL.md"].decode("utf-8")
+    require(skill.startswith("---\nname: aaa\ndescription: "), "Skill frontmatter mismatch")
     header, body = skill[4:].split("\n---\n", 1)
     body = body.lstrip("\n")
-    description = header.splitlines()[1].removeprefix("description: ")
-    require(len(header.splitlines()) == 2, "Unexpected frontmatter fields")
-    require(0 < len(description) <= 1024, "Invalid description length")
+    require(len(header.splitlines()) == 2, "Unexpected frontmatter")
+    require(0 < len(header.splitlines()[1].removeprefix("description: ")) <= 1024, "Description length")
     require(len(skill.splitlines()) < 500 and len(body) <= 8000, "Skill exceeds budget")
-    require("TODO" not in skill and "\ufffd" not in skill, "Invalid skill text")
-    require("$aaa" in (ROOT / "agents/openai.yaml").read_text(encoding="utf-8"), "Missing explicit invocation")
+    require("\ufffd" not in skill and "TODO" not in skill, "Corrupt/unfinished skill")
+    require("allow_implicit_invocation: true" in core["agents/openai.yaml"].decode(), "Invocation policy missing")
     shortcut = (ROOT / "SHORTCUT.txt").read_text(encoding="utf-8")
-    require(0 < len(shortcut) <= 1500 and "@@@" in shortcut, "Invalid compact shortcut")
-
-    guides = ("README.md", "README.pt-BR.md", "README.es.md", "README.zh-CN.md", "README.hi.md", "README.ar.md")
-    nav = (ROOT / guides[0]).read_text(encoding="utf-8").splitlines()[0]
-    for name in guides:
-        guide = (ROOT / name).read_text(encoding="utf-8")
-        require(guide.splitlines()[0] == nav, "Language switch differs: " + name)
-        require("\ufffd" not in guide and "plugin/skills/" not in guide, "Stale or corrupt guide: " + name)
-        for target in re.findall(r"\]\(([^)]+)\)", guide):
-            if "://" not in target and not target.startswith(("#", "mailto:")):
+    require(0 < len(shortcut) <= 1500 and "@@@" in shortcut, "Invalid compact fallback")
+    write("aaa-instructions.txt", body.encode("utf-8"))
+    for name, data in core.items():
+        write("skills/aaa/" + name, data)
+    combined = dict(core)
+    combined["plugin.json"] = (ROOT / "plugin.json").read_bytes()
+    combined["VERSION"] = (version + "\n").encode()
+    combined.update({"skills/aaa/" + name: data for name, data in core.items()})
+    make_zip(ROOT / "downloads/aaa.zip", combined)
+    make_zip(ROOT / "downloads/aaa-skill.zip", core)
+    sha = lambda data: hashlib.sha256(data).hexdigest()
+    names = ("aaa.zip", "aaa-skill.zip")
+    hashes = {n: sha((ROOT / "downloads" / n).read_bytes()) for n in names}
+    info = {"version": version, "publisher": "Uppercut Studio", "package_id": "aaa",
+            "canonical_skill_sha256": sha(core["SKILL.md"]), "files": hashes,
+            "note": "Combined package and minimal skill share identical instructions. Host import and activation vary."}
+    write("downloads/manifest.json", (json.dumps(info, indent=2) + "\n").encode())
+    write("downloads/SHA256SUMS.txt", "".join(h + "  " + n + "\n" for n, h in hashes.items()).encode())
+    nav = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()[0]
+    for name in GUIDES:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        require(text.splitlines()[0] == nav and "\ufffd" not in text, "Guide mismatch: " + name)
+        require("AI_START.md" in text and "aaa-skill.zip" in text, "Missing setup choice: " + name)
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" not in target and not target.startswith("#"):
                 require((ROOT / target.split("#")[0]).is_file(), "Broken guide link: " + target)
     arabic = (ROOT / "README.ar.md").read_text(encoding="utf-8")
-    require('<div dir="rtl">' in arabic and "</div>" in arabic, "Missing Arabic direction")
-
-    # The plain text is always derived from the same canonical source.
-    (ROOT / "aaa-instructions.txt").write_bytes(body.encode("utf-8"))
+    require('<div dir="rtl">' in arabic and "</div>" in arabic, "Arabic direction missing")
+    require((ROOT / "docs/brand/social-preview.jpg").is_file(), "Missing header art")
     out = ROOT / "dist" / version
     out.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(out / "aaa.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for name in sorted(PACKAGE):
-            entry = zipfile.ZipInfo("aaa/" + name, STAMP)
-            entry.compress_type = zipfile.ZIP_DEFLATED
-            entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, (ROOT / name).read_bytes())
-    with zipfile.ZipFile(out / "aaa.zip") as archive:
-        require(archive.testzip() is None, "Archive CRC mismatch")
-        require(set(archive.namelist()) == {"aaa/" + n for n in PACKAGE}, "Unexpected ZIP contents")
-        for name in PACKAGE:
-            require(archive.read("aaa/" + name) == (ROOT / name).read_bytes(), "Archive content mismatch")
-    (out / "SKILL.md").write_bytes((ROOT / "SKILL.md").read_bytes())
-    (out / "aaa-instructions.txt").write_bytes(body.encode("utf-8"))
-    names = ("aaa.zip", "SKILL.md", "aaa-instructions.txt")
-    sums = "".join(hashlib.sha256((out / n).read_bytes()).hexdigest() + "  " + n + "\n" for n in names)
-    (out / "SHA256SUMS.txt").write_bytes(sums.encode("utf-8"))
-    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    section = re.search(r"^## " + re.escape(version) + r"[^\n]*\n(.*?)(?=^## |\Z)", changelog, re.M | re.S)
-    require(section is not None, "Missing release notes")
-    notes = "**Download aaa.zip to install the skill. No separate plugin is needed.**\n\n"
-    notes += section.group(1).strip()
-    notes += "\n\n[Set up once, then type @@@](https://github.com/Uppercut-Studio/aaa/blob/main/docs/INSTALL.md). "
-    notes += "If your app has no skill import, use the compact saved-instructions option. Manual imports do not self-update.\n"
-    (out / "RELEASE_NOTES.md").write_bytes(notes.encode("utf-8"))
-    print("Validated @@@ " + version + "; 3 skill files; 4 release assets.")
-    print(sums, end="")
-
+    for name in (*names, "manifest.json", "SHA256SUMS.txt"):
+        (out / name).write_bytes((ROOT / "downloads" / name).read_bytes())
+    (out / "SKILL.md").write_bytes(core["SKILL.md"])
+    (out / "aaa-instructions.txt").write_bytes(body.encode())
+    changes = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    section = re.search(r"^## " + re.escape(version) + r"[^\n]*\n(.*?)(?=^## |\Z)", changes, re.M | re.S)
+    require(section is not None, "Missing version notes")
+    notes = "**One skill, two supported package shapes. Start with aaa.zip for plugin import; use aaa-skill.zip for a strict skill uploader.**\n\n" + section.group(1).strip() + "\n"
+    (out / "RELEASE_NOTES.md").write_bytes(notes.encode())
+    print(json.dumps({"version": version, "combined_files": len(combined), "minimal_files": len(core), "hashes": hashes}))
 
 if __name__ == "__main__":
     main()

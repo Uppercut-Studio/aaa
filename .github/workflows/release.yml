@@ -17,7 +17,7 @@ jobs:
       - name: Validate and build
         run: |
           python scripts/build_release.py
-          git diff --exit-code -- aaa-instructions.txt
+          git diff --exit-code -- aaa-instructions.txt skills downloads
       - name: Publish new version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,4 +30,4 @@ jobs:
             echo "Release already exists; no files or tags changed."
             exit 0
           fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "@@@ $version" --notes-file "dist/$version/RELEASE_NOTES.md" "dist/$version/aaa.zip" "dist/$version/SKILL.md" "dist/$version/aaa-instructions.txt" "dist/$version/SHA256SUMS.txt"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "@@@ $version" --notes-file "dist/$version/RELEASE_NOTES.md" "dist/$version/aaa.zip" "dist/$version/aaa-skill.zip" "dist/$version/manifest.json" "dist/$version/SKILL.md" "dist/$version/aaa-instructions.txt" "dist/$version/SHA256SUMS.txt"

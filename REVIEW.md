@@ -73,3 +73,12 @@ Observed reply: exactly the corrected sentence. No task-resumption workflow or i
 - The source repository is public under Uppercut Studio. Public-directory listing and approval remain pending; the privacy notice describes the instruction-only package and the separate support channel.
 
 The release builder checks archive allowlists, UTF-8 contents, metadata limits, referenced assets, and per-file hash equality after packaging. Those checks assess packaging, not model behavior.
+
+
+## 2.2.0 packaging review — 4 December 2026
+
+The old 2.1.0 skill-only ZIP was rejected in the owner's New Plugin screen. New packaging adds root plugin.json and skills/aaa/SKILL.md while retaining root SKILL.md for native skill discovery. A minimal skill-only archive is also generated.
+
+Required checks: archive CRC and exact file inventory; JSON/YAML parse; matching manifest version; identical canonical skill bytes at both entry points; generated downloads and SHA-256 manifest; six-language navigation and local links. Actual importer result is recorded after the account save. No all-host guarantee or exclusive command registration is claimed. Existing synthetic reader studies are not human trials.
+
+Actual result: the supported Plugin Creator accepted the combined 2.2.0 ZIP and saved a private user-scoped plugin. Readback confirmed skills/aaa/SKILL.md and its agent metadata exactly match the source. The host also generated its own compatibility manifest and account-author metadata. This is not a public directory approval or proof of a live @@@ invocation. 104 relative links passed. Claude/Gemini import and host composer routing remain untested in this pass.

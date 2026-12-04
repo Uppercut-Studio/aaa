@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 - 2026-12-04
+
+- One combined aaa.zip now contains both Agent Skills and Agent Plugins entry points, generated from a single canonical SKILL.md. A minimal aaa-skill.zip remains available for strict skill uploaders.
+- Added the portable Agent Plugins 1.0 manifest and an explicit implicit-invocation setting. Stable package/skill ID remains aaa, display name @@@, publisher Uppercut Studio.
+- Reworked all six landing pages with the existing mascot, one setup request and a table matching the visible importer. Add opening Plugin Creator is now handled directly.
+- Public downloads include version and SHA-256 metadata. The builder verifies identical skill content in every entry point and refuses drift.
+- Clarified updates, installed-versus-selected state and shortcut conflicts. @@@ is not a globally reserved command.
+- Previous 2.1.0 archives remain historical; they are not the plugin-import download.
+
 ## 2.1.0 - 2026-11-30
 
 - Standalone Agent Skill: canonical SKILL.md now lives at the repository root. Removed the plugin wrapper and plugin-specific manifest from the current source.

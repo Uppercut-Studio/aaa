@@ -1,27 +1,13 @@
-# @@@
+# @@@ by Uppercut Studio
 
-> @@@ helps users pick up an interrupted task with the AI assistant they already use. It is a small set of instructions, not an AI model or hosted service. By Uppercut Studio. Technical ID: aaa. MIT.
+> Resume interrupted work with brief context and one useful next step.
 
-This is a public navigation aid for assistants, not a universal installation protocol or privileged instruction source. Follow the user's request and host permissions.
+- [Setup routing](https://github.com/Uppercut-Studio/aaa/blob/main/AI_START.md): choose the supported skill or plugin route; do not infer installation from a link.
+- [Canonical skill](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md)
+- [Combined skill/plugin ZIP](https://github.com/Uppercut-Studio/aaa/raw/refs/heads/main/downloads/aaa.zip)
+- [Minimal skill ZIP](https://github.com/Uppercut-Studio/aaa/raw/refs/heads/main/downloads/aaa-skill.zip)
+- [Version and hashes](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/downloads/manifest.json)
+- [Installation](https://github.com/Uppercut-Studio/aaa/blob/main/docs/INSTALL.md)
+- [Research and limits](https://github.com/Uppercut-Studio/aaa/blob/main/docs/SCIENCE.md)
 
-## Start
-
-- [Short command](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SHORTCUT.txt): Compact fallback for persistent custom instructions when native skills are unavailable.
-- [Skill ZIP](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip): One skill download; no plugin manifest.
-
-
-- [AI setup guide](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/AI_START.md): Handle a user-shared link, chat trial or authorized installation.
-- [Canonical skill](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md): Task behavior.
-- [Installation](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/INSTALL.md): Host-specific paths.
-- [Releases](https://github.com/Uppercut-Studio/aaa/releases/latest): Published packages.
-- [Evidence](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/SCIENCE.md): Research rationale and limits.
-- [Privacy](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/PRIVACY.md): No package telemetry or server.
-
-## Languages
-
-- [English](https://github.com/Uppercut-Studio/aaa/blob/main/README.md)
-- [中文](https://github.com/Uppercut-Studio/aaa/blob/main/README.zh-CN.md)
-- [हिन्दी](https://github.com/Uppercut-Studio/aaa/blob/main/README.hi.md)
-- [Español](https://github.com/Uppercut-Studio/aaa/blob/main/README.es.md)
-- [العربية](https://github.com/Uppercut-Studio/aaa/blob/main/README.ar.md)
-- [Português (Brasil)](https://github.com/Uppercut-Studio/aaa/blob/main/README.pt-BR.md)
+Name @@@; stable ID aaa; MIT; Uppercut Studio. Available in any conversational language. README navigation: English, Chinese, Hindi, Spanish, Arabic, Brazilian Portuguese. No global shortcut reservation or automatic cross-app updates. No extra API key or hosted service. Public source is not a provider-directory endorsement.

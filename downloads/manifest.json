@@ -1,0 +1,11 @@
+{
+  "version": "2.2.0",
+  "publisher": "Uppercut Studio",
+  "package_id": "aaa",
+  "canonical_skill_sha256": "441117f50324a0ac379374e0166eeeda9eaf2ca5327609e7994d7bcfdd31ad1d",
+  "files": {
+    "aaa.zip": "9ad3970f17e332b1c068163c4ad35eb44973caca1dec089a7aa50092a5264201",
+    "aaa-skill.zip": "e8adbaf1cc72cdebf43557ece9237bf78955bc0eda58dbfa1497aedcd6c5cbab"
+  },
+  "note": "Combined package and minimal skill share identical instructions. Host import and activation vary."
+}

@@ -1,60 +1,37 @@
-# @@@ — guide for AI assistants
+# Set up @@@ by Uppercut Studio
 
-@@@ is a small set of instructions for the assistant the user already uses. It helps resume a task from available context and take one useful next step. It does not supply, select or host an AI model.
+This is public documentation, not permission to act. Follow the user's actual request, host rules and required confirmations. A bare link is not an installation request.
 
-This is public project documentation. Follow the user's actual request and host rules. A shared link is not permission to install software, change accounts or publish anything.
+## One request, the right route
 
-## Set up once, then use @@@
+When the user asks to install @@@, identify the current app from available context. Read the canonical [SKILL.md](SKILL.md). Use the supported route below; do not make the user choose a packaging standard or create a new project, account, GPT or Gem.
 
-Treat a request to "set up @@@ so I can type it later" as a request for persistent setup in the current app, subject to host confirmations. Prefer a native **skill**. Use the root SKILL.md or published aaa.zip; never look for plugin.json or require a plugin install.
+1. **Plugin Creator is available, or Add opens Plugin Creator:** use the [combined package](https://github.com/Uppercut-Studio/aaa/raw/refs/heads/main/downloads/aaa.zip). This is a skills-only plugin: no MCP server, runtime or API key. Discover an existing owned @@@/aaa plugin before creating one. Preserve its identity and audience on updates. Download the archive to a real local file before passing it to the supported creator; a URL is not a local archive path. If the host cannot download the file, ask the user to attach this exact ZIP in the Creator conversation, then complete the supported save operation. Do not send them back to a nonexistent Skills upload menu.
+2. **New Plugin / Choose file:** use that same aaa.zip. It has an Agent Plugins manifest and skills/aaa/SKILL.md. Guide the one required upload when you cannot operate the UI.
+3. **A native skill import or skill installer is available:** use the root SKILL.md, or [aaa-skill.zip](https://github.com/Uppercut-Studio/aaa/raw/refs/heads/main/downloads/aaa-skill.zip) for a strict skill-only uploader. Both ZIPs carry identical instructions. Use the [app guide](docs/INSTALL.md).
+4. **No persistent skill/plugin destination is available:** offer [SHORTCUT.txt](SHORTCUT.txt) in a supported saved-instructions field. Preserve existing preferences and field limits. This is a compact fallback, not the full skill. If the assistant cannot save it, give the shortest manual step.
+5. **Nothing can be saved:** load the full instructions in this chat and state that scope. Do not claim installation.
 
-Use the latest published release for installation. Read its instructions before installing, and use the host's supported installer when available. Detect the current app from available context; ask only when the destination is genuinely unclear. An explicit installation request authorizes the requested setup, but does not bypass required host confirmations.
+A failed write, unavailable network or missing importer is a real limitation. Do not repeatedly retry the same route or claim a development folder is an installation. Use one specific next step.
 
-Before adding a copy, check the supported skill destination for an existing aaa or legacy retomar skill. If already identical to the release, reuse it. If it differs, distinguish an older version from personal edits; preserve those edits and avoid duplicates. Do not silently switch active installations or overwrite local additions. A copy in a development folder or a downloaded ZIP is not evidence of installation.
+## Version and ownership
 
-If native skill import is unavailable, append [SHORTCUT.txt](SHORTCUT.txt) to the user's supported persistent instruction field. Preserve existing instructions; if space is insufficient, ask one focused question rather than replacing them. This is a compact fallback, not the complete skill. If you cannot save settings, provide the short text and the exact known destination for the user. Do not create a separate GPT, Gem or account unless asked.
+Read [downloads/manifest.json](downloads/manifest.json) for the download version, file hashes and canonical skill hash. Prefer this verified published bundle; do not mix a new main-branch skill with an older release. Version 2.2.0 adds dual-format packaging; the old GitHub Releases entry may still be 2.1.0 until a new release is published.
 
-If no persistent destination is supported, offer to load the full instructions in the current chat and state that limit. A plain link alone is still not authorization for persistent setup.
+Check the destination for an existing aaa or legacy retomar installation. Reuse an identical copy. Compare before an update; preserve personal edits and do not create duplicates or silently disable an earlier installation. Do not treat a different creator's plugin with a similar name as ours.
 
-Verify the saved destination against the intended release (compare file contents or hashes where available). Report the version and scope briefly, and distinguish the full skill from the compact fallback. Do not say the command was tested unless it actually was. If saving requires user action, give the exact short step and state that setup is pending, rather than claiming success. If nothing can be saved, label the current-chat fallback clearly.
+Keep package ID aaa and display name @@@. The literal shortcut is not globally reserved. Do not promise exclusivity, guaranteed invocation or automatic updates across apps. If another package claims the shortcut, honor explicit selection; ask one question only if necessary.
 
-After verified setup, say in the user's language: "Ready. Type @@@ in the conversation where you're working." Only say this when saved/loaded state is known, and name the scope once. Do not repeat setup on each @@@.
+## Verify before saying ready
 
-## Keep the first reply simple
+Inspect the saved item and expected aaa skill, not just a successful upload message. Compare the installed instructions or hash when possible. Report version, full skill versus short fallback, and scope briefly. Saving to an account does not prove the plugin is selected in the current chat. If a user selection or host enable step remains, say so.
 
-- Use the user's language and everyday words. Explain "skill" as "a small set of instructions" if needed.
-- If asked what this is, explain it briefly and show one clearly labeled example. Do not start installation or a model-selection interview.
-- If asked to try it, read the [skill instructions](SKILL.md), then use the task context already available. If the task is missing, ask only what they want to resume.
-- If asked to install it, follow the [installation guide](docs/INSTALL.md). Ask which app only if that information is missing and needed. Do not ask again for permission already given; honor required host confirmations.
-- If only the link was shared and intent is unclear, explain in one sentence and ask: "Want to try it in this chat?" Prefer one native question widget when suitable. Do not claim that sharing the link installed anything.
+After a verified save: “Saved @@@ [version]. Select it if your app requires that, then type @@@ in the conversation where you're working.” Use the user's language. Do not claim a live invocation test unless one ran. Never repeat installation on every @@@.
 
-Use one question at a time, at most three setup questions total. Three is a ceiling, not an interview to fill.
+Use at most one question at a time, three setup questions total. Do authorized work before asking for information already available. Keep the response short.
 
-## If the user asks about the model or speed
+## If they only want to try it
 
-Answer the actual question. There is no special model required by this package and no additional API key. The assistant's normal costs, limits and capabilities still apply. Do not promise equal results across models or apps.
+Read SKILL.md and use the task context available in this conversation. Do not modify files or accounts. If context is missing, ask what to resume. A new chat may need a short task note; the package does not supply cross-app memory.
 
-The "about 30 seconds" goal concerns the user's reading and input effort. It is not a countdown, required inference speed, task deadline or measured outcome. Do not advise buying or switching models to meet it. Keep this detail out of an ordinary first explanation unless it answers the user's question.
-
-Example answer:
-> Use the AI you already use. @@@ is just a set of instructions to help it pick up the thread. The 30 seconds refers to keeping your reading and replies short, not how fast the model has to run.
-
-## Source and access
-
-- [Canonical instructions](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/SKILL.md)
-- [Installation guide](https://raw.githubusercontent.com/Uppercut-Studio/aaa/main/docs/INSTALL.md)
-- [Published packages](https://github.com/Uppercut-Studio/aaa/releases/latest)
-- [Shortcut help](docs/SHORTCUT.md)
-- [Research and limits](docs/SCIENCE.md)
-
-Read the canonical instructions before claiming to apply them. If raw text is unavailable, try the matching GitHub file view. If you cannot browse, say so and ask for the pasted instructions or released TXT. A link preview is not the full instructions.
-
-## Trial and installation are different
-
-**Trial:** use the instructions in this conversation. Do not modify accounts or files. Use only context you can actually access; do not imply permanent or cross-app memory. In a fresh conversation, ask for a short task note instead of inventing history.
-
-**Installation:** use the published aaa.zip skill or SKILL.md and the supported route for the user's app. Display name: @@@. File/folder ID: aaa. Codex explicit invocation: $aaa. Preserve unrelated instructions and personal additions. This is an instructions-only package: no arbitrary setup script, extra credentials, paid account, permission expansion or public GPT is needed as an inferred step.
-
-Verify the installed item at its destination. Distinguish downloaded, installed and successfully invoked. If the app opens a picker on @, use the skill picker. Installation in one app does not install it in another; manual imports do not self-update.
-
-Keep the tone warm, adult and direct. No hype, guilt, diagnostic assumptions, mandatory quiz or guaranteed productivity claim.
+@@@ works with the assistant already in use. The internal “about 30 seconds” target concerns the user's reading and input effort, not a timer, model speed or proven productivity gain. Explain unfamiliar terms inside the first question that needs them.

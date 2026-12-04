@@ -1,16 +1,19 @@
-# Maintain @@@
+# Maintaining @@@
 
-The canonical skill is [SKILL.md](../SKILL.md) at the repository root. Technical name: aaa. Display name and command: @@@.
+Edit root SKILL.md only. Keep name aaa and display name @@@ stable. Do not edit skills/aaa/SKILL.md separately; it is generated. Update VERSION and plugin.json together, add CHANGELOG.md notes, then run:
 
-1. Edit SKILL.md; keep the short fallback in SHORTCUT.txt aligned with its essential rules.
-2. Update the six landing guides if setup or public behavior changes.
-3. Bump VERSION and add release notes to CHANGELOG.md.
-4. Run `python scripts/build_release.py`. It validates the package, regenerates the full TXT and builds deterministic files in dist/.
-5. Save the reviewed source to main, including the generated aaa-instructions.txt.
-6. Run **Actions → Publish release → Run workflow**. Verify the new release assets before announcing it.
+```sh
+python scripts/build_release.py
+```
 
-The skill ZIP contains only SKILL.md, agents/openai.yaml and LICENSE inside aaa/. It has no plugin manifest. The release offers one ZIP, one standalone SKILL.md, the identical plain instruction body and SHA256SUMS.txt. Source archives are provided by GitHub.
+The builder updates the plugin skill copy, plain text, two downloads and checksums. It fails if their content differs. Commit generated files with the source. Six READMEs share navigation and a setup request in their own language. Keep the first screen short.
 
-Existing releases must not be overwritten. Manual imports and saved text do not update themselves. Users can choose Watch → Custom → Releases for notifications.
+downloads/aaa.zip is the combined skill/plugin package. downloads/aaa-skill.zip is the minimal skill. downloads/manifest.json records version, canonical hash and artifact hashes. These stable URLs work without waiting for a GitHub Release.
 
-If Actions cannot run, publish the same verified dist files manually, targeting the exact reviewed commit. Never call a local build a published release. Keep previous versions for rollback. Source path changes are documented in [MIGRATING.md](MIGRATING.md).
+The Publish release workflow builds the same packages. Run it when publishing a release for subscriber notifications. It refuses to overwrite existing tags. If Actions is unavailable, publish source and downloads first and report that Release notifications have not been sent. Do not call an unpublished release live.
+
+For an existing account plugin, discover its exact ID, inspect files and update the same plugin using its observed release ID. Preserve sharing, custom additions and identity. Record private account IDs outside the public repository. A GitHub update does not automatically change a manually imported user copy.
+
+Before shipping: validate archives; parse JSON/YAML; confirm all copies are identical; test import in the available target host; check one interrupted-task invocation where possible. Record what was actually tested in REVIEW.md. Never equate package acceptance with verified invocation in every app.
+
+The @@@ command is a convention. Never claim global exclusivity or change other people's plugins to eliminate a conflict.

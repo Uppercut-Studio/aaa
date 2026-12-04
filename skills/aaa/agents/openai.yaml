@@ -1,0 +1,7 @@
+interface:
+  display_name: "@@@"
+  short_description: "Resume a task with less mental effort"
+  default_prompt: "Use $aaa to pick up where we left off and unblock the next useful step."
+
+policy:
+  allow_implicit_invocation: true

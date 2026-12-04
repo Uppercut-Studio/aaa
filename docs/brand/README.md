@@ -1,7 +1,5 @@
-# @@@
+# @@@ identity
 
-The public name is exactly three at signs: **@@@**. Keep it unchanged in every language. Use `aaa` only where filenames, repository names or skill identifiers require it.
+The current header uses social-preview.jpg: the existing teal @ snail with layered mint and peach shell. Reused in all six READMEs. The earlier banner.png belongs to the historical Retomar identity.
 
-Current guides use a plain text heading. The GitHub social preview uses the teal snail mascot. `banner.png` is archived artwork for the former name and is not used in current instructions.
-
-Artwork by Uppercut Studio, generated with AI assistance; distributed under the repository's MIT license.
+Display name: @@@. Stable package and skill ID: aaa. Publisher: Uppercut Studio. The mascot is not a claim of trademark registration or shortcut exclusivity.

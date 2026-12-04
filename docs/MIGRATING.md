@@ -1,20 +1,12 @@
-# Update to the standalone skill
+# Moving to 2.2.0
 
-## From 2.0
+If the old aaa.zip says “Plugin archive must contain…”, download the new [combined package](https://github.com/Uppercut-Studio/aaa/raw/refs/heads/main/downloads/aaa.zip). The 2.1.0 ZIP was skill-only. Renaming it does not fix the missing plugin structure.
 
-The skill ID remains `aaa` and the command remains `@@@`. There is no new account or model to configure.
+- Existing native skill: update it from aaa-skill.zip; keep your own additions.
+- Existing plugin: update that same plugin from aaa.zip. Do not create a second copy.
+- Add opens Plugin Creator: use the home page request there, attaching aaa.zip only if the creator cannot fetch it.
+- Saved instructions: retain the shortcut if it still matches your preferences. It is a fallback, not the full imported skill.
 
-- Download the latest [aaa.zip](https://github.com/Uppercut-Studio/aaa/releases/latest/download/aaa.zip) and replace your imported skill through your app.
-- If you installed an old plugin wrapper, install and verify the standalone skill first, then disable that old wrapper to avoid duplicate instructions. Keep personal additions.
-- For local installs, the final path still ends in `aaa/SKILL.md`.
-- If you copied the instructions into a chat or saved field, replace only that copy. The [short command](SHORTCUT.md) is a compact fallback, not the full rules.
+Retomar is the historical name; current display name is @@@ and file/package ID is aaa. Old releases are retained for history. Choose which existing copy to keep before disabling or removing anything.
 
-For contributors: the canonical source moved from the old nested plugin directory to root SKILL.md. VERSION replaces the manifest's version field. Packaging no longer emits plugin or universal ZIPs. Previous releases retain their original files.
-
-## From 1.x (Retomar)
-
-The display name changed to @@@ and the technical ID changed to aaa in 2.0. Install the current skill, confirm it works, then disable the old retomar item and replace conflicting old shortcut rules. Preserve unrelated preferences. The former repository URL redirects to this project.
-
-## Quick check
-
-In the conversation with your task, send `@@@`. It should reuse available context and offer or perform one useful next step. If the app opens a picker, choose the skill; in Codex, `$aaa` explicitly selects it.
+A source download, installed skill, selected plugin and successful invocation are different states. Verify the destination and enabled/selected state before claiming the command works.
