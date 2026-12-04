@@ -44,3 +44,7 @@ Código público por **Uppercut Studio** · [MIT](LICENSE) · [Privacidade](PRIV
 Inspirado em pesquisas; os benefícios desta skill ainda não foram medidos em estudo controlado. [Evidências e limites](docs/SCIENCE.md). Estar no GitHub não significa aprovação no diretório de uma empresa de IA.
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
+
+[Publicação nos diretórios](docs/PUBLISHING.md) · [Termos](TERMS.md)
+
+O plugin inclui ícone e dados de apresentação. O envio aos diretórios oficiais ainda está pendente.

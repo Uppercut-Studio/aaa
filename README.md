@@ -44,3 +44,7 @@ Public source by **Uppercut Studio** · [MIT](LICENSE) · [Privacy](PRIVACY.md) 
 Research-informed; no controlled study has measured this skill's benefits. [Evidence and limits](docs/SCIENCE.md). Public GitHub downloads do not imply approval in an AI provider's directory.
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
+
+[Directory publication](docs/PUBLISHING.md) · [Terms](TERMS.md)
+
+The plugin includes its icon and listing details. Official directory submission is still pending.

@@ -1,0 +1,23 @@
+{
+  "name": "aaa",
+  "version": "2.3.0",
+  "description": "Resume interrupted work with brief context, one useful next step and fewer questions.",
+  "author": {
+    "name": "Uppercut Studio"
+  },
+  "homepage": "https://github.com/Uppercut-Studio/aaa",
+  "repository": "https://github.com/Uppercut-Studio/aaa",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "resume",
+    "context",
+    "multilingual"
+  ],
+  "displayName": "@@@",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/Uppercut-Studio/aaa/blob/main/docs/INSTALL.md",
+  "supportUrl": "https://github.com/Uppercut-Studio/aaa/issues",
+  "privacyPolicyUrl": "https://github.com/Uppercut-Studio/aaa/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Uppercut-Studio/aaa/blob/main/TERMS.md"
+}

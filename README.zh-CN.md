@@ -44,3 +44,7 @@
 设计参考相关研究，但尚无受控研究测量本技能的实际收益。[证据与限制](docs/SCIENCE.md)。GitHub 上公开下载不等于获得 AI 提供商目录的认可。
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
+
+[目录发布](docs/PUBLISHING.md) · [使用条款](TERMS.md)
+
+插件已包含图标和展示信息，尚未提交官方目录审核。

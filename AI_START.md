@@ -16,7 +16,7 @@ A failed write, unavailable network or missing importer is a real limitation. Do
 
 ## Version and ownership
 
-Read [downloads/manifest.json](downloads/manifest.json) for the download version, file hashes and canonical skill hash. Prefer this verified published bundle; do not mix a new main-branch skill with an older release. Version 2.2.0 adds dual-format packaging; the old GitHub Releases entry may still be 2.1.0 until a new release is published.
+Read [downloads/manifest.json](downloads/manifest.json) for the download version, file hashes and canonical skill hash. Prefer this verified published bundle; do not mix a new main-branch skill with an older release. Version 2.3.0 adds dual-format packaging; the old GitHub Releases entry may still be 2.1.0 until a new release is published.
 
 Check the destination for an existing aaa or legacy retomar installation. Reuse an identical copy. Compare before an update; preserve personal edits and do not create duplicates or silently disable an earlier installation. Do not treat a different creator's plugin with a similar name as ours.
 

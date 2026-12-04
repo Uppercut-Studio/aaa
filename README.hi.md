@@ -44,3 +44,7 @@ https://github.com/Uppercut-Studio/aaa से Uppercut Studio का @@@ इं�
 डिज़ाइन शोध से प्रेरित है; इस स्किल के लाभ नियंत्रित अध्ययन में नहीं मापे गए हैं। [साक्ष्य और सीमाएँ](docs/SCIENCE.md)। GitHub पर उपलब्ध होना किसी AI प्रदाता की डायरेक्टरी में स्वीकृति नहीं है।
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
+
+[आधिकारिक निर्देशिका](docs/PUBLISHING.md) · [शर्तें](TERMS.md)
+
+प्लगइन में आइकन और विवरण शामिल हैं। आधिकारिक निर्देशिकाओं में भेजना अभी बाकी है।

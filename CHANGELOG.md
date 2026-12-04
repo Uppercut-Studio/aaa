@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 - 2026-12-04
+
+- Added a square mascot icon and directory metadata for OpenAI and Claude plugin importers.
+- Added public terms, five localized listing translations, review prompts and honest publication status.
+- Kept the stable aaa identity, canonical skill and minimal skill-only ZIP unchanged.
+- Builder validates icon dimensions, both manifests and public submission contents. Directory review and verified publisher identity remain separate steps.
+
 ## 2.2.0 - 2026-12-04
 
 - One combined aaa.zip now contains both Agent Skills and Agent Plugins entry points, generated from a single canonical SKILL.md. A minimal aaa-skill.zip remains available for strict skill uploaders.

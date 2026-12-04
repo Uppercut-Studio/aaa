@@ -44,3 +44,7 @@ Por **Uppercut Studio** · [MIT](LICENSE) · [Privacidad](PRIVACY.md) · [Ayuda]
 Diseño inspirado en investigaciones; no se han medido sus beneficios en un estudio controlado. [Evidencia y límites](docs/SCIENCE.md). Publicarlo en GitHub no implica aprobación en un directorio de IA.
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
+
+[Publicación en directorios](docs/PUBLISHING.md) · [Términos](TERMS.md)
+
+El plugin incluye icono y datos de presentación. El envío a los directorios oficiales sigue pendiente.

@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import struct
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,17 @@ def main():
     require(interface["displayName"] == "@@@" and interface["category"] == "Productivity", "Invalid presentation")
     require(0 < len(interface["shortDescription"]) <= 30, "Subtitle exceeds 30 characters")
     require(isinstance(interface["capabilities"], list), "Capabilities must be an array")
+    claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    require(claude["name"] == "aaa" and claude["version"] == version, "Claude identity/version mismatch")
+    icon = (ROOT / "assets/icon.png").read_bytes()
+    require(icon[:8] == bytes([137,80,78,71,13,10,26,10]) and len(icon) <= 5 * 1024 * 1024, "Invalid PNG")
+    width, height = struct.unpack(">II", icon[16:24])
+    require(width == height and 256 <= width <= 4096, "Invalid icon dimensions")
+    require(interface["logo"] == interface["composerIcon"] == claude["icon"] == "./assets/icon.png", "Icon path mismatch")
+    for t in manifest["extensions"]["com.openai"]["publication"]["translations"].values():
+        require(0 < len(t["subtitle"]) <= 30 and 0 < len(t["description"]) <= 4000, "Invalid translation")
+    for declaration in (manifest, claude):
+        require("apps" not in declaration and "mcpServers" not in declaration, "Unexpected app/server")
     core = {}
     for name in CORE:
         p = ROOT / name
@@ -65,6 +77,8 @@ def main():
         write("skills/aaa/" + name, data)
     combined = dict(core)
     combined["plugin.json"] = (ROOT / "plugin.json").read_bytes()
+    for name in ("assets/icon.png", ".claude-plugin/plugin.json", "PRIVACY.md", "TERMS.md"):
+        combined[name] = (ROOT / name).read_bytes()
     combined["VERSION"] = (version + "\n").encode()
     combined.update({"skills/aaa/" + name: data for name, data in core.items()})
     make_zip(ROOT / "downloads/aaa.zip", combined)

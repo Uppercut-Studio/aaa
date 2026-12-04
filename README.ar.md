@@ -47,4 +47,9 @@
 
 [AI_START.md](AI_START.md) · [Version / SHA-256](downloads/manifest.json)
 
+
+[النشر في الدليل](docs/PUBLISHING.md) · [الشروط](TERMS.md)
+
+يتضمن الملحق الأيقونة وبيانات العرض. لم يُرسل بعد إلى الأدلة الرسمية.
+
 </div>
