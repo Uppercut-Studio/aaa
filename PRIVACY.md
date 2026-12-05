@@ -1,6 +1,6 @@
 # @@@ privacy notice
 
-Version 2.2.0 · 4 December 2026 · Publisher: Uppercut Studio
+Applies to Uppercut Task Resume (@@@) · 4 December 2026 · Publisher: Uppercut Studio
 
 @@@ is a package of instructions. It includes no remote server, executable tool, analytics, telemetry, advertising, account connection, or payment integration.
 

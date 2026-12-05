@@ -17,7 +17,7 @@ jobs:
       - name: Validate and build
         run: |
           python scripts/build_release.py
-          git diff --exit-code -- aaa-instructions.txt skills downloads
+          git diff --exit-code -- aaa-instructions.txt skills downloads directory/claude
       - name: Publish new version
         env:
           GH_TOKEN: ${{ github.token }}

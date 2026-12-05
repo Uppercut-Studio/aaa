@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2 - 2026-12-04
+
+- Updated the OpenAI directory display name and conversation starter for listing validation.
+- Added a dedicated Claude directory bundle with a distinct plugin ID, a listing README, and the existing mascot pixels.
+- Both directory packages use the same skill instructions and keep the `@@@` trigger.
+
 ## 2.3.1 - 2026-12-04
 
 - Refined the mascot: replaced the leg-like shapes with a continuous snail body and joined the turquoise @ into one continuous shell spiral.

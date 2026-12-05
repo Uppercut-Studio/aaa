@@ -1,6 +1,6 @@
 # Official directory publication
 
-Package version: **2.3.1**. Display name: **@@@**. Stable ID: **aaa**. Publisher requested by the owner: **Uppercut Studio**.
+Package version 2.3.2 uses **Uppercut Task Resume** as the directory name and **Uppercut Studio** as the publisher. The skill ID is `aaa` and the trigger is `@@@`.
 
 ## Current status
 
@@ -8,8 +8,8 @@ Package version: **2.3.1**. Display name: **@@@**. Stable ID: **aaa**. Publisher
 | --- | --- |
 | Public GitHub source and downloads | Versioned installation packages |
 | Owner's ChatGPT plugin | Private installation; not a public directory listing |
-| OpenAI directory (ChatGPT and Codex) | Prepared for submission; not submitted or approved |
-| Claude directory | Prepared for submission; not submitted or approved |
+| OpenAI directory (ChatGPT and Codex) | Uppercut Studio verified and 2.3.1 uploaded as a draft. The portal currently blocks skills-only review requests. |
+| Claude directory | Dedicated source folder prepared for portal validation. |
 
 Directory search visibility begins only after provider approval and publication. There is no global ownership of the characters @@@. The package keeps the same ID across updates; resolve shortcut conflicts without replacing the user's other instructions.
 
@@ -32,7 +32,7 @@ This is a skills-only package: no MCP server, credentials, reviewer account or M
 
 ## Claude
 
-Open the [official submission portal](https://claude.ai/directory/manage/new) with an eligible Claude account and submit this public repository or the package as requested by the portal. The directory metadata is in .claude-plugin/plugin.json, with a contained icon and public policy links. Review and publication remain provider-controlled.
+Open the [official submission portal](https://claude.ai/directory/manage/new) and choose Plugin bundle. Use this public GitHub repository and set the plugin path to `directory/claude`. The directory plugin ID is `uppercut-task-resume`. The release builder copies the canonical `SKILL.md` byte for byte into this folder. It copies the mascot pixels from `assets/icon.png` for the directory icon, and the original PNG retains its C2PA provenance. The folder’s README links to the public policy and support pages.
 
 [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) · [Official publication overview](https://claude.com/resources/articles/build-plugins-for-claude)
 
@@ -42,8 +42,8 @@ Open the [official submission portal](https://claude.ai/directory/manage/new) wi
 - The package has no .app.json, Apps SDK dependency, MCP process or executable hooks.
 - Review prompts are examples, not a claim that live model trials passed.
 - Claude CLI validation and fresh installation in every host have not been run here.
-- Company verification, portal upload, legal attestations and provider review remain pending. Worldwide availability has been selected by the owner.
-- Rebuild on each version change, publish source/downloads, update the existing private plugin, and upload the new ZIP to each approved listing. Manual imports do not update themselves.
+- Legal attestations and directory review remain pending. Worldwide availability has been selected by the owner.
+- Rebuild on each version change and commit the generated downloads and Claude folder. Upload the ZIP as a new version of the existing OpenAI draft. Claude reviews the updated folder from its tracked branch. Manual imports require an update.
 - GitHub Releases may lag the versioned downloads; watch Releases only for notifications of actual published releases.
 
 The package's terms describe the already selected MIT license and host boundaries. They do not add a separate subscription or payment agreement.

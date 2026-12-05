@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAMP = (2026, 12, 4, 0, 0, 0)
 GUIDES = ("README.md", "README.pt-BR.md", "README.es.md", "README.zh-CN.md", "README.hi.md", "README.ar.md")
 CORE = ("SKILL.md", "agents/openai.yaml", "LICENSE")
+CLAUDE_DIRECTORY = "directory/claude"
 
 def require(ok, message):
     if not ok:
@@ -19,6 +20,19 @@ def write(relative, data):
     path = ROOT / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+def listing_icon(png):
+    # Keep the encoded pixels and color information. The original retains its C2PA data.
+    chunks = [png[:8]]
+    offset = 8
+    while offset < len(png):
+        length, kind = struct.unpack_from(">I4s", png, offset)
+        end = offset + length + 12
+        require(end <= len(png), "Truncated icon chunk")
+        if kind != b"caBX":
+            chunks.append(png[offset:end])
+        offset = end
+    return b"".join(chunks)
 
 def make_zip(path, entries):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -42,8 +56,10 @@ def main():
     require(manifest["name"] == "aaa" and manifest["version"] == version, "Plugin identity/version mismatch")
     require(not any(k in manifest for k in ("apps", "mcpServers", "skills", "interface")), "Nonportable manifest")
     interface = manifest["extensions"]["com.openai"]["interface"]
-    require(interface["displayName"] == "@@@" and interface["category"] == "Productivity", "Invalid presentation")
+    require(0 < len(interface["displayName"]) <= 30 and interface["category"] == "Productivity", "Invalid presentation")
     require(0 < len(interface["shortDescription"]) <= 30, "Subtitle exceeds 30 characters")
+    starter = interface["defaultPrompt"]
+    require(0 < len(starter) <= 128 and "@" not in starter and "\n" not in starter, "Invalid directory starter")
     require(isinstance(interface["capabilities"], list), "Capabilities must be an array")
     claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     require(claude["name"] == "aaa" and claude["version"] == version, "Claude identity/version mismatch")
@@ -75,6 +91,28 @@ def main():
     write("aaa-instructions.txt", body.encode("utf-8"))
     for name, data in core.items():
         write("skills/aaa/" + name, data)
+    directory_manifest = {
+        "name": "uppercut-task-resume",
+        "version": version,
+        "description": claude["description"],
+        "author": claude["author"],
+        "homepage": claude["homepage"],
+        "repository": claude["repository"],
+        "license": claude["license"],
+    }
+    directory_files = {
+        ".claude-plugin/plugin.json": (json.dumps(directory_manifest, indent=2) + "\n").encode("utf-8"),
+        ".claude-plugin/icon.png": listing_icon(icon),
+        "skills/aaa/SKILL.md": core["SKILL.md"],
+        "LICENSE": core["LICENSE"],
+    }
+    for name, data in directory_files.items():
+        write(f"{CLAUDE_DIRECTORY}/{name}", data)
+    directory_readme = ROOT / CLAUDE_DIRECTORY / "README.md"
+    require(len(directory_readme.read_text(encoding="utf-8").split()) >= 40, "Claude directory README too short")
+    inventory = {path.relative_to(directory_readme.parent).as_posix()
+                 for path in directory_readme.parent.rglob("*") if path.is_file()}
+    require(inventory == set(directory_files) | {"README.md"}, "Unexpected Claude directory files")
     combined = dict(core)
     combined["plugin.json"] = (ROOT / "plugin.json").read_bytes()
     for name in ("assets/icon.png", ".claude-plugin/plugin.json", "PRIVACY.md", "TERMS.md"):
