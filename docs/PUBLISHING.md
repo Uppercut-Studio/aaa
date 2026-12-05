@@ -1,6 +1,6 @@
 # Official directory publication
 
-Package version: **2.3.0**. Display name: **@@@**. Stable ID: **aaa**. Publisher requested by the owner: **Uppercut Studio**.
+Package version: **2.3.1**. Display name: **@@@**. Stable ID: **aaa**. Publisher requested by the owner: **Uppercut Studio**.
 
 ## Current status
 

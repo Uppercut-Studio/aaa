@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1 - 2026-12-04
+
+- Refined the mascot: replaced the leg-like shapes with a continuous snail body and joined the turquoise @ into one continuous shell spiral.
+- Updated the README and plugin icon through their shared asset. Skill instructions and installation routes are unchanged.
+
 ## 2.3.0 - 2026-12-04
 
 - Added a square mascot icon and directory metadata for OpenAI and Claude plugin importers.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aaa",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Resume interrupted work with brief context, one useful next step and fewer questions.",
   "author": {
     "name": "Uppercut Studio"
@@ -42,7 +42,7 @@
         "commerce_description": "No purchases, payments, subscriptions or commerce tools. The host AI service may have its own charges."
       },
       "publication": {
-        "release_notes": "Adds a square mascot icon, Claude plugin manifest, public terms and localized listing metadata. Same canonical skill and stable aaa identity.",
+        "release_notes": "Refined the mascot with a smooth snail body and a continuous turquoise @ spiral. No skill behavior changes.",
         "translations": {
           "pt-BR": {
             "subtitle": "Retome de onde parou",
